@@ -16,7 +16,7 @@
 
 backend:
   name: turbo-github
-  turbo_site_id: GANTI-SITE-ID
+  turbo_site_id: 831ea8bc-683f-46fb-9255-ef2b6f6a38c2
   branch: main
 
 # Ganti alamat ini bila domain situs berubah.
