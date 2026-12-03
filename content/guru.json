@@ -1,58 +1,58 @@
 {
   "kepalaSekolah": {
-    "nama": "Hj. Nurhidayah, S.Pd.",
+    "nama": "Muthmainnah, S.Pd.I., S.Pd.",
     "jabatan": "Kepala Sekolah",
     "jabatanPanjang": "Kepala SD Negeri Anjir Pasar Kota II.2",
-    "inisial": "NH",
+    "inisial": "MH",
     "tag": "Pimpinan"
   },
   "guru": [
     {
-      "nama": "Siti Aminah, S.Pd.",
+      "nama": "Masliah, S.Pd.SD.",
       "jabatan": "Guru Kelas I",
-      "inisial": "SA",
+      "inisial": "M",
       "tag": "Wali kelas"
     },
     {
-      "nama": "Norhayati, S.Pd.",
+      "nama": "Padeli, S.Pd.",
       "jabatan": "Guru Kelas II",
-      "inisial": "NH",
+      "inisial": "P",
       "tag": "Wali kelas"
     },
     {
-      "nama": "Fatimah, S.Pd.",
+      "nama": "Norita, S.Pd.SD.",
       "jabatan": "Guru Kelas III",
-      "inisial": "FM",
+      "inisial": "N",
       "tag": "Wali kelas"
     },
     {
-      "nama": "Dewi Sartika, S.Pd.",
+      "nama": "Zain Mahdi, S.Pd., Gr.",
       "jabatan": "Guru Kelas IV",
-      "inisial": "DS",
+      "inisial": "ZM",
       "tag": "Wali kelas"
     },
     {
-      "nama": "Rina Marlina, S.Pd.",
+      "nama": "Yulyyani, S.Pd.",
       "jabatan": "Guru Kelas V",
-      "inisial": "RM",
+      "inisial": "Y",
       "tag": "Wali kelas"
     },
     {
-      "nama": "M. Rizal, S.Pd.",
+      "nama": "Rahmaniah, S.Pd., Gr.",
       "jabatan": "Guru Kelas VI",
-      "inisial": "MR",
+      "inisial": "R",
       "tag": "Wali kelas"
     },
     {
-      "nama": "Ahmad Fauzi, S.Pd.I.",
+      "nama": "Zarina Puspita, S.Pd.I.",
       "jabatan": "Guru Pendidikan Agama Islam",
-      "inisial": "AF",
+      "inisial": "ZP",
       "tag": "Guru mapel"
     },
     {
-      "nama": "Muhammad Yusuf, S.Pd.",
+      "nama": "Khalipah, S.Pd.",
       "jabatan": "Guru PJOK",
-      "inisial": "MY",
+      "inisial": "K",
       "tag": "Guru mapel"
     }
   ]
