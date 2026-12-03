@@ -10,3 +10,9 @@
 
 /assets/*
   Cache-Control: public, max-age=2592000
+
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
