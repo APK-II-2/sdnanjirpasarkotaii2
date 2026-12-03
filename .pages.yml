@@ -1,0 +1,96 @@
+content:
+  - name: berita
+    label: Berita
+    type: file
+    path: content/berita.json
+    fields:
+      - name: items
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: date
+            type: date
+          - name: category
+            type: select
+            options:
+              values: [berita, prestasi, program, pengumuman]
+          - name: excerpt
+            type: text
+          - name: body
+            type: text
+          - name: image
+            type: image
+          - name: theme
+            type: select
+            options:
+              values: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+          - name: read_time
+            type: number
+          - name: featured
+            type: boolean
+
+  - name: kegiatan
+    label: Kegiatan
+    type: file
+    path: content/kegiatan.json
+    fields:
+      - name: items
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: category
+            type: select
+            options:
+              values: [akademik, ekstrakurikuler, keagamaan, sosial]
+          - name: description
+            type: text
+          - name: image
+            type: image
+          - name: theme
+            type: select
+            options:
+              values: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+          - name: meta
+            type: object
+            list: true
+            fields:
+              - name: icon
+                type: select
+                options:
+                  values: [calendar, clock, users, book, music, award]
+              - name: text
+                type: string
+
+  - name: galeri
+    label: Galeri
+    type: file
+    path: content/galeri.json
+    fields:
+      - name: items
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: caption
+            type: string
+          - name: subtitle
+            type: string
+          - name: category
+            type: select
+            options:
+              values: [akademik, ekstrakurikuler, keagamaan, fasilitas, prestasi, sosial]
+          - name: description
+            type: text
+          - name: image
+            type: image
+          - name: theme
+            type: select
+            options:
+              values: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+          - name: wide
+            type: boolean
