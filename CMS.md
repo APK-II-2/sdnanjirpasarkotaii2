@@ -1,6 +1,6 @@
 # Panduan Admin (CMS)
 
-Website ini punya panel admin agar berita, kegiatan, galeri, serta data kepala sekolah dan guru bisa diperbarui tanpa mengedit HTML. Semua isi disimpan sebagai file JSON di folder `content/`, lalu situs membacanya saat dibuka.
+Website ini punya panel admin agar berita, kegiatan, galeri, data kepala sekolah dan guru, serta informasi kontak bisa diperbarui tanpa mengedit HTML. Semua isi disimpan sebagai file JSON di folder `content/`, lalu situs membacanya saat dibuka.
 
 > **Penting soal password.** Panel admin **tidak memakai password `sdnapkii2`**. CMS berbasis Git harus menulis ke repositori GitHub, jadi login memakai akun GitHub/Turbo atau tautan email. Password `sdnapkii2` lemah dan sudah pernah ditulis di percakapan, sehingga **jangan** dipakai untuk admin dan **jangan** disimpan di file situs (semua file di sini bisa dibaca publik). Gunakan password baru yang kuat + verifikasi dua langkah (2FA).
 
@@ -48,7 +48,7 @@ File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diuba
 1. Buka [app.pagescms.org](https://app.pagescms.org) dan **Sign in with GitHub**.
 2. Pilih **Open a project** → pasang **Pages CMS GitHub App** pada akun/organisasi sekolah.
 3. Pilih repositori `website-sekolah`.
-4. Jika `.pages.yml` terbaca, menu **Berita**, **Kegiatan**, **Galeri**, dan **Kepala Sekolah & Guru** akan muncul di sidebar.
+4. Jika `.pages.yml` terbaca, menu **Berita**, **Kegiatan**, **Galeri**, **Kepala Sekolah & Guru**, dan **Kontak** akan muncul di sidebar.
 
 ### 3. Undang guru/operator
 
@@ -62,6 +62,7 @@ File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diuba
 - **Kegiatan:** tambah/edit kegiatan beserta kategori dan info tambahan (jadwal, peserta, lokasi).
 - **Galeri:** tambah/edit momen, keterangan, kategori, dan gambar.
 - **Kepala Sekolah & Guru:** ganti nama/jabatan kepala sekolah, lalu tambah, urutkan, atau hapus guru dan tenaga kependidikan. Perubahan otomatis tampil di halaman Beranda (sambutan) dan Profil (bagan organisasi + kartu guru).
+- **Kontak:** ubah alamat, telepon, WhatsApp, email, jam layanan, dan lokasi peta. Perubahan tampil di halaman Kontak serta header/footer semua halaman.
 - Tombol simpan membuat satu commit. Perubahan tampil di situs setelah ±1 menit (muat ulang halaman).
 
 > Catatan: antarmuka Pages CMS berbahasa Inggris, tetapi nama kolom yang tampil sudah berbahasa Indonesia. Jika ingin antarmuka Indonesia, gunakan Opsi B.
@@ -109,7 +110,7 @@ dengan Site ID dari Turbo, lalu commit. Muat ulang situs setelah ±1 menit.
 
 1. Buka `https://sdnapkii2.netlify.app/admin/`.
 2. Klik **Login with Turbo**, masuk dengan akun tadi.
-3. Pilih **Berita**, **Kegiatan**, **Galeri**, atau **Kepala Sekolah & Guru**, edit, lalu **Publish**.
+3. Pilih **Berita**, **Kegiatan**, **Galeri**, **Kepala Sekolah & Guru**, atau **Kontak**, edit, lalu **Publish**.
 4. Perubahan masuk ke GitHub dan tampil di situs setelah ±1 menit.
 
 ### Batas paket gratis
@@ -126,8 +127,9 @@ Paket gratis Turbo hanya **1 situs + 1 akun**. Jika beberapa guru perlu login ma
 | Kegiatan | CMS → `content/kegiatan.json` |
 | Galeri | CMS → `content/galeri.json` |
 | Kepala sekolah, guru & tenaga kependidikan | CMS → `content/guru.json` |
+| Alamat, telepon, WhatsApp, email, jam layanan, peta | CMS → `content/kontak.json` |
 | Teks profil, sejarah, visi misi, fasilitas | HTML di `profil.html` |
-| PPDB, Kontak, statistik | Masih berupa HTML di `ppdb.html`, `kontak.html`, `index.html` |
+| PPDB, statistik | Masih berupa HTML di `ppdb.html`, `index.html` |
 | Menu, logo, warna, footer | HTML/CSS (`assets/css/style.css`, semua file `.html`) |
 
 Untuk mengubah teks halaman non-CMS, edit file HTML terkait. Blok header/footer diulang di setiap halaman, jadi jika mengubah menu, ubah di semua file.
