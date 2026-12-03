@@ -1,96 +1,277 @@
+# =========================================================
+# Pages CMS — SD Negeri Anjir Pasar Kota II.2
+# ---------------------------------------------------------
+# Alternatif admin tanpa server OAuth. Berkas ini dibaca
+# oleh https://app.pagescms.org setelah repositori GitHub
+# dihubungkan. Konten tetap tersimpan di content/*.json.
+#
+# Cara pakai singkat (detail di CMS.md):
+# 1. Unggah folder situs ini sebagai root repositori GitHub.
+# 2. Buka https://app.pagescms.org, login dengan GitHub.
+# 3. Pilih repositori, lalu mulai mengedit.
+#
+# Catatan: berkas ini harus berada di ROOT repositori,
+# bukan di dalam subfolder.
+# =========================================================
+
+media:
+  input: assets/img/uploads
+  output: assets/img/uploads
+
+settings:
+  content:
+    merge: true
+
 content:
   - name: berita
     label: Berita
     type: file
     path: content/berita.json
+    format: json
+    operations: false
     fields:
       - name: items
+        label: Daftar berita
         type: object
         list: true
         fields:
           - name: title
+            label: Judul
             type: string
+            required: true
           - name: date
+            label: Tanggal
             type: date
+            options:
+              format: yyyy-MM-dd
           - name: category
+            label: Kategori
             type: select
             options:
-              values: [berita, prestasi, program, pengumuman]
+              values:
+                - { value: berita, label: Berita }
+                - { value: prestasi, label: Prestasi }
+                - { value: program, label: Program }
+                - { value: pengumuman, label: Pengumuman }
           - name: excerpt
+            label: Ringkasan
             type: text
+            description: Muncul di kartu dan beranda. Sekitar 1–2 kalimat.
           - name: body
+            label: Isi berita
             type: text
+            description: Pisahkan paragraf dengan satu baris kosong.
           - name: image
+            label: Gambar
             type: image
+            description: Unggah foto. Jika kosong, kartu memakai warna tema.
           - name: theme
+            label: Tema warna (jika tanpa foto)
             type: select
+            default: thumb--1
             options:
-              values: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
-          - name: read_time
-            type: number
+              values:
+                - { value: thumb--1, label: Hijau tua }
+                - { value: thumb--2, label: Kuning }
+                - { value: thumb--3, label: Biru }
+                - { value: thumb--4, label: Merah }
+                - { value: thumb--5, label: Ungu }
+                - { value: thumb--6, label: Hijau muda }
           - name: featured
+            label: Jadikan berita utama
             type: boolean
+            default: false
+            description: Sebaiknya hanya satu berita yang ditandai.
+          - name: read_time
+            label: Perkiraan waktu baca (menit)
+            type: number
+            default: 2
+            options:
+              min: 1
+              max: 30
 
   - name: kegiatan
     label: Kegiatan
     type: file
     path: content/kegiatan.json
+    format: json
+    operations: false
     fields:
       - name: items
+        label: Daftar kegiatan
         type: object
         list: true
         fields:
           - name: title
+            label: Judul
             type: string
+            required: true
           - name: category
+            label: Kategori
             type: select
             options:
-              values: [akademik, ekstrakurikuler, keagamaan, sosial]
+              values:
+                - { value: akademik, label: Akademik }
+                - { value: ekstrakurikuler, label: Ekstrakurikuler }
+                - { value: keagamaan, label: Keagamaan }
+                - { value: sosial, label: Sosial }
           - name: description
+            label: Deskripsi
             type: text
           - name: image
+            label: Gambar
             type: image
           - name: theme
+            label: Tema warna (jika tanpa foto)
             type: select
+            default: thumb--1
             options:
-              values: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+              values:
+                - { value: thumb--1, label: Hijau tua }
+                - { value: thumb--2, label: Kuning }
+                - { value: thumb--3, label: Biru }
+                - { value: thumb--4, label: Merah }
+                - { value: thumb--5, label: Ungu }
+                - { value: thumb--6, label: Hijau muda }
           - name: meta
+            label: Info tambahan
             type: object
             list: true
+            description: Contoh jadwal, peserta, atau lokasi.
             fields:
               - name: icon
+                label: Ikon
                 type: select
+                default: calendar
                 options:
-                  values: [calendar, clock, users, book, music, award]
+                  values:
+                    - { value: calendar, label: Kalender }
+                    - { value: clock, label: Jam }
+                    - { value: users, label: Siswa }
+                    - { value: book, label: Buku }
+                    - { value: music, label: Musik }
+                    - { value: award, label: Penghargaan }
               - name: text
+                label: Teks
                 type: string
 
   - name: galeri
     label: Galeri
     type: file
     path: content/galeri.json
+    format: json
+    operations: false
     fields:
       - name: items
+        label: Daftar galeri
         type: object
         list: true
         fields:
           - name: title
+            label: Judul lengkap
             type: string
+            required: true
+            description: Dipakai pada tampilan besar (lightbox).
           - name: caption
+            label: Keterangan singkat
             type: string
           - name: subtitle
+            label: Sub-keterangan
             type: string
+            description: Contoh "Setiap Senin pagi".
           - name: category
+            label: Kategori
             type: select
             options:
-              values: [akademik, ekstrakurikuler, keagamaan, fasilitas, prestasi, sosial]
+              values:
+                - { value: akademik, label: Akademik }
+                - { value: ekstrakurikuler, label: Ekstrakurikuler }
+                - { value: keagamaan, label: Keagamaan }
+                - { value: fasilitas, label: Fasilitas }
+                - { value: prestasi, label: Prestasi }
+                - { value: sosial, label: Sosial }
           - name: description
+            label: Deskripsi
             type: text
           - name: image
+            label: Gambar
             type: image
           - name: theme
+            label: Tema warna (jika tanpa foto)
             type: select
+            default: thumb--1
             options:
-              values: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+              values:
+                - { value: thumb--1, label: Hijau tua }
+                - { value: thumb--2, label: Kuning }
+                - { value: thumb--3, label: Biru }
+                - { value: thumb--4, label: Merah }
+                - { value: thumb--5, label: Ungu }
+                - { value: thumb--6, label: Hijau muda }
           - name: wide
+            label: Tampilkan lebar
             type: boolean
+            default: false
+            description: Cocok untuk satu momen utama di baris pertama.
+
+  - name: profil
+    label: Kepala Sekolah & Guru
+    type: file
+    path: content/guru.json
+    format: json
+    operations: false
+    fields:
+      - name: kepalaSekolah
+        label: Kepala sekolah
+        type: object
+        fields:
+          - name: nama
+            label: Nama lengkap dan gelar
+            type: string
+            required: true
+            description: "Contoh: Hj. Nurhidayah, S.Pd."
+          - name: jabatan
+            label: Jabatan
+            type: string
+            default: Kepala Sekolah
+          - name: jabatanPanjang
+            label: Jabatan panjang (beranda)
+            type: string
+            description: "Contoh: Kepala SD Negeri Anjir Pasar Kota II.2"
+          - name: tag
+            label: Label kecil
+            type: string
+            description: "Contoh: Pimpinan."
+          - name: inisial
+            label: Inisial avatar
+            type: string
+            description: 1–3 huruf. Jika kosong, dibuat otomatis dari nama.
+      - name: guru
+        label: Daftar guru dan tenaga kependidikan
+        type: object
+        list: true
+        description: Urutan di sini sama dengan urutan kartu di halaman Profil.
+        fields:
+          - name: nama
+            label: Nama lengkap dan gelar
+            type: string
+            required: true
+          - name: jabatan
+            label: Jabatan
+            type: string
+            description: "Contoh: Guru Kelas I, Guru PJOK."
+          - name: tag
+            label: Label kecil
+            type: select
+            default: Wali kelas
+            options:
+              values:
+                - Pimpinan
+                - Wali kelas
+                - Guru mapel
+                - Tenaga kependidikan
+          - name: inisial
+            label: Inisial avatar
+            type: string
+            description: 1–3 huruf. Jika kosong, dibuat otomatis dari nama.
+
