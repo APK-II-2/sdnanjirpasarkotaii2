@@ -177,4 +177,21 @@ collections:
                   - Tenaga kependidikan
                 default: Wali kelas
               - { label: Inisial avatar, name: inisial, widget: string, required: false, hint: "1–3 huruf. Jika kosong, dibuat otomatis dari nama." }
+  - name: kontak
+    label: Kontak
+    label_singular: Kontak
+    description: Alamat, telepon, WhatsApp, email, jam layanan, dan peta sekolah.
+    files:
+      - name: kontak
+        label: Informasi kontak sekolah
+        file: content/kontak.json
+        fields:
+          - { label: Alamat lengkap, name: alamat, widget: text, hint: "Tampil di halaman Kontak dan footer semua halaman." }
+          - { label: Alamat singkat, name: alamatSingkat, widget: string, required: false, hint: "Dipakai di halaman PPDB. Jika kosong, alamat lengkap dipakai." }
+          - { label: Nomor telepon, name: telepon, widget: string, hint: "Contoh: (0511) 000 0000. Tautan telepon dibuat otomatis." }
+          - { label: Nomor WhatsApp, name: whatsapp, widget: string, hint: "Contoh: +62 812 3456 7890. Tautan wa.me dibuat otomatis." }
+          - { label: Email, name: email, widget: string }
+          - { label: Jam layanan, name: jamLayanan, widget: text, hint: "Satu baris menjadi satu baris tampilan di halaman Kontak." }
+          - { label: Jam singkat (footer), name: jamSingkat, widget: string, required: false, hint: "Contoh: Senin–Jumat, 07.00–14.00 WITA." }
+          - { label: Lokasi peta, name: peta, widget: string, hint: "Nama tempat/alamat, atau tempel URL embed Google Maps." }
 
