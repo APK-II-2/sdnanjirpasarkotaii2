@@ -21,7 +21,7 @@ Ada dua pilihan admin. **Pilih salah satu saja** — keduanya mengedit file JSON
 
 ## Sebelum memilih: situs harus ada di GitHub
 
-Kedua opsi membutuhkan repositori GitHub karena CMS menyimpan perubahan sebagai commit. Hosting Netlify sebaiknya juga terhubung ke repositori itu agar setiap simpanan langsung terbit.
+Kedua opsi membutuhkan repositori GitHub karena CMS menyimpan perubahan sebagai commit. Situs membaca `content/*.json` langsung dari repositori GitHub, jadi perubahan konten tampil tanpa menunggu deploy ulang. Repositori harus **publik** agar situs dapat membacanya tanpa token rahasia.
 
 1. Buat akun GitHub atas nama sekolah (gunakan email resmi sekolah).
 2. Buat repositori baru, misalnya `website-sekolah` (boleh publik atau privat).
@@ -33,7 +33,7 @@ Kedua opsi membutuhkan repositori GitHub karena CMS menyimpan perubahan sebagai 
    - **Branch:** `main`
 6. Setelah deploy selesai, buka **Site configuration → Site details → Change site name** dan pakai `sdnanjirpasarkotaii2` (atau sesuaikan domain dengan `php tools/set-domain.php`).
 
-Setiap kali CMS menyimpan perubahan, GitHub mendapat commit baru dan Netlify otomatis menerbitkan ulang situs (biasanya < 1 menit).
+Setiap kali CMS menyimpan perubahan, GitHub mendapat commit baru. Situs membaca konten dari GitHub dengan cache maksimal ±1 menit, sehingga perubahan tampil tanpa menunggu deploy Netlify. Perubahan pada HTML, CSS, atau JavaScript tetap perlu deploy ulang.
 
 ---
 
@@ -62,7 +62,7 @@ File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diuba
 - **Kegiatan:** tambah/edit kegiatan beserta kategori dan info tambahan (jadwal, peserta, lokasi).
 - **Galeri:** tambah/edit momen, keterangan, kategori, dan gambar.
 - **Kepala Sekolah & Guru:** ganti nama/jabatan kepala sekolah, lalu tambah, urutkan, atau hapus guru dan tenaga kependidikan. Perubahan otomatis tampil di halaman Beranda (sambutan) dan Profil (bagan organisasi + kartu guru).
-- Tombol simpan membuat satu commit. Tunggu Netlify selesai deploy, lalu muat ulang situs.
+- Tombol simpan membuat satu commit. Perubahan tampil di situs setelah ±1 menit (muat ulang halaman).
 
 > Catatan: antarmuka Pages CMS berbahasa Inggris, tetapi nama kolom yang tampil sudah berbahasa Indonesia. Jika ingin antarmuka Indonesia, gunakan Opsi B.
 
@@ -110,7 +110,7 @@ dengan Site ID dari Turbo, lalu commit. Tunggu Netlify selesai deploy.
 1. Buka `https://sdnapkii2.netlify.app/admin/`.
 2. Klik **Login with Turbo**, masuk dengan akun tadi.
 3. Pilih **Berita**, **Kegiatan**, **Galeri**, atau **Kepala Sekolah & Guru**, edit, lalu **Publish**.
-4. Perubahan masuk ke GitHub dan Netlify menerbitkan ulang situs.
+4. Perubahan masuk ke GitHub dan tampil di situs setelah ±1 menit.
 
 ### Batas paket gratis
 
@@ -184,7 +184,7 @@ Situs diperbarui (muat ulang / Ctrl+F5 jika masih terlihat lama)
 | Login Turbo gagal | `turbo_site_id` salah, atau Admin interface URL di Turbo tidak sama dengan alamat asal situs. Perbaiki di dashboard Turbo. |
 | Config error di Turbo | **Config path** harus `admin/config.yml` dan file itu harus ada di branch `main`. |
 | Pages CMS tidak menampilkan menu | `.pages.yml` harus berada di **root repositori**. Cek juga tab **Configuration** untuk pesan validasi. |
-| Simpan berhasil tetapi situs belum berubah | Tunggu deploy Netlify selesai (tab **Deploys**), lalu muat ulang dengan Ctrl+F5. |
+| Simpan berhasil tetapi situs belum berubah | Tunggu ±1 menit, lalu muat ulang dengan Ctrl+F5. Pastikan repositori GitHub masih publik. |
 | Gambar tidak muncul | Pastikan file ada di `assets/img/uploads/` dan path di JSON diawali `assets/img/uploads/`. |
 | Perubahan tidak terlihat saat buka `file://` | Normal. Konten dinamis hanya dimuat lewat server/ hosting. |
 
