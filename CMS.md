@@ -103,7 +103,7 @@ backend:
   turbo_site_id: GANTI-SITE-ID
 ```
 
-dengan Site ID dari Turbo, lalu commit. Tunggu Netlify selesai deploy.
+dengan Site ID dari Turbo, lalu commit. Muat ulang situs setelah ±1 menit.
 
 ### 4. Masuk dan mengedit
 
@@ -165,10 +165,7 @@ Admin (Pages CMS / Decap)
         │ simpan
         ▼
 GitHub (commit ke content/*.json + gambar)
-        │ webhook
-        ▼
-Netlify (deploy otomatis)
-        │
+        │ dibaca langsung (cache ±1 menit)
         ▼
 Situs diperbarui (muat ulang / Ctrl+F5 jika masih terlihat lama)
 ```
