@@ -46,6 +46,20 @@
     return node;
   };
 
+  // Di situs yang sudah dipublikasikan, konten dibaca langsung dari GitHub
+  // agar perubahan CMS langsung tampil tanpa menunggu deploy ulang Netlify.
+  // Saat pengembangan lokal, konten tetap dibaca dari folder content/.
+  const GITHUB_CONTENT_BASE = "https://raw.githubusercontent.com/APK-II-2/sdnanjirpasarkotaii2/main/";
+  const isLocalHost =
+    location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+  const contentBase = isLocalHost ? "" : GITHUB_CONTENT_BASE;
+  const assetUrl = (src) => {
+    if (!contentBase || !src) return src;
+    const clean = src.replace(/^\.?\//, "");
+    return /^assets\/img\/uploads\//.test(clean) ? GITHUB_CONTENT_BASE + clean : src;
+  };
+
   const svgIcon = (name) => {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
@@ -60,7 +74,7 @@
   const imageEl = (src, alt) => {
     if (!src) return null;
     const img = document.createElement("img");
-    img.src = src;
+    img.src = assetUrl(src);
     img.alt = alt || "";
     if (/\.svg(\?|$)/i.test(src)) {
       img.className = "thumb__art";
@@ -388,11 +402,24 @@
   }
 
   /* ---------- Pemuat ---------- */
-  const load = (name) =>
-    fetch("content/" + name + ".json", { cache: "no-cache" }).then((response) => {
+  const load = (name) => {
+    const localUrl = "content/" + name + ".json";
+    if (!contentBase) return fetch(localUrl, { cache: "no-cache" }).then((response) => {
       if (!response.ok) throw new Error(name + ".json: HTTP " + response.status);
       return response.json();
     });
+    return fetch(contentBase + localUrl + "?t=" + Date.now(), { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(name + ".json: HTTP " + response.status);
+        return response.json();
+      })
+      .catch(() =>
+        fetch(localUrl, { cache: "no-cache" }).then((response) => {
+          if (!response.ok) throw new Error(name + ".json: HTTP " + response.status);
+          return response.json();
+        })
+      );
+  };
 
   const job = (async () => {
     if (page === "berita") {
