@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ikon pramuka">
+  <path d="M60 26 16 94h88z" fill="#fff"/>
+  <path d="M60 46 36 94h48z" fill="#0b3d2e" opacity=".26"/>
+  <path d="M60 26v14" stroke="#f5a524" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 16l17 7-17 7z" fill="#f5a524"/>
+  <path d="M16 94h88v7H16z" fill="#fff" opacity=".55"/>
+</svg>

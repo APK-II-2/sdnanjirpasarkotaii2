@@ -1,0 +1,142 @@
+# =========================================================
+# Konfigurasi Decap CMS — SD Negeri Anjir Pasar Kota II.2
+# ---------------------------------------------------------
+# Login memakai Decap Turbo (gratis 1 situs + 1 akun admin).
+# SEBELUM DIPAKAI:
+# 1. Buat akun di https://turbo.decapcms.org/signup
+# 2. Hubungkan GitHub, buat situs, lalu salin Site ID.
+# 3. Ganti GANTI-SITE-ID di bawah dengan Site ID tersebut.
+# 4. Isi "Admin interface URL" di Turbo dengan:
+#    https://sdnapkii2.netlify.app/admin/
+#    (atau domain resmi sekolah jika sudah dipakai).
+# Langkah bergambar ada di CMS.md.
+#
+# Alternatif tanpa akun Turbo: Pages CMS (lihat .pages.yml).
+# =========================================================
+
+backend:
+  name: turbo-github
+  turbo_site_id: GANTI-SITE-ID
+  branch: main
+
+# Ganti alamat ini bila domain situs berubah.
+site_url: https://sdnapkii2.netlify.app
+logo_url: https://sdnapkii2.netlify.app/assets/img/logo.svg
+
+locale: id
+
+media_folder: "assets/img/uploads"
+public_folder: "assets/img/uploads"
+
+collections:
+  - name: berita
+    label: Berita
+    label_singular: Berita
+    description: Kabar, prestasi, program, dan pengumuman sekolah.
+    files:
+      - name: daftar
+        label: Daftar berita
+        file: content/berita.json
+        fields:
+          - label: Daftar berita
+            name: items
+            widget: list
+            summary: "{{fields.title}} — {{fields.date}}"
+            fields:
+              - { label: Judul, name: title, widget: string }
+              - { label: Tanggal, name: date, widget: date, format: YYYY-MM-DD }
+              - label: Kategori
+                name: category
+                widget: select
+                options:
+                  - { label: Berita, value: berita }
+                  - { label: Prestasi, value: prestasi }
+                  - { label: Program, value: program }
+                  - { label: Pengumuman, value: pengumuman }
+              - { label: Ringkasan, name: excerpt, widget: text, hint: "Muncul di kartu dan beranda. Sekitar 1–2 kalimat." }
+              - { label: Isi berita, name: body, widget: text, required: false, hint: "Pisahkan paragraf dengan satu baris kosong." }
+              - { label: Gambar, name: image, widget: image, required: false, hint: "Unggah foto. Jika kosong, kartu tetap tampil dengan warna tema." }
+              - label: Tema warna (jika tanpa foto)
+                name: theme
+                widget: select
+                options: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+                default: thumb--1
+              - { label: Jadikan berita utama, name: featured, widget: boolean, default: false, hint: "Hanya satu berita yang sebaiknya ditandai." }
+              - { label: Perkiraan waktu baca (menit), name: read_time, widget: number, value_type: int, min: 1, max: 30, default: 2 }
+  - name: kegiatan
+    label: Kegiatan
+    label_singular: Kegiatan
+    description: Program dan aktivitas rutin sekolah.
+    files:
+      - name: daftar
+        label: Daftar kegiatan
+        file: content/kegiatan.json
+        fields:
+          - label: Daftar kegiatan
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Judul, name: title, widget: string }
+              - label: Kategori
+                name: category
+                widget: select
+                options:
+                  - { label: Akademik, value: akademik }
+                  - { label: Ekstrakurikuler, value: ekstrakurikuler }
+                  - { label: Keagamaan, value: keagamaan }
+                  - { label: Sosial, value: sosial }
+              - { label: Deskripsi, name: description, widget: text }
+              - { label: Gambar, name: image, widget: image, required: false }
+              - label: Tema warna (jika tanpa foto)
+                name: theme
+                widget: select
+                options: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+                default: thumb--1
+              - label: Info tambahan
+                name: meta
+                widget: list
+                required: false
+                hint: "Contoh: jadwal, peserta, atau lokasi."
+                fields:
+                  - label: Ikon
+                    name: icon
+                    widget: select
+                    options: [calendar, clock, users, book, music, award]
+                    default: calendar
+                  - { label: Teks, name: text, widget: string }
+  - name: galeri
+    label: Galeri
+    label_singular: Momen
+    description: Dokumentasi foto kegiatan sekolah.
+    files:
+      - name: daftar
+        label: Daftar galeri
+        file: content/galeri.json
+        fields:
+          - label: Daftar galeri
+            name: items
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: Judul lengkap, name: title, widget: string, hint: "Dipakai pada tampilan besar (lightbox)." }
+              - { label: Keterangan singkat, name: caption, widget: string }
+              - { label: Sub-keterangan, name: subtitle, widget: string, required: false, hint: "Contoh: Setiap Senin pagi" }
+              - label: Kategori
+                name: category
+                widget: select
+                options:
+                  - { label: Akademik, value: akademik }
+                  - { label: Ekstrakurikuler, value: ekstrakurikuler }
+                  - { label: Keagamaan, value: keagamaan }
+                  - { label: Fasilitas, value: fasilitas }
+                  - { label: Prestasi, value: prestasi }
+                  - { label: Sosial, value: sosial }
+              - { label: Deskripsi, name: description, widget: text, required: false }
+              - { label: Gambar, name: image, widget: image, required: false }
+              - label: Tema warna (jika tanpa foto)
+                name: theme
+                widget: select
+                options: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
+                default: thumb--1
+              - { label: Tampilkan lebar, name: wide, widget: boolean, default: false, hint: "Cocok untuk satu momen utama di baris pertama." }

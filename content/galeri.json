@@ -1,0 +1,114 @@
+{
+    "items": [
+        {
+            "title": "Upacara bendera setiap Senin",
+            "caption": "Upacara bendera",
+            "subtitle": "Setiap Senin pagi",
+            "category": "akademik",
+            "description": "Seluruh siswa dan guru mengikuti upacara bendera untuk menumbuhkan rasa cinta tanah air, disiplin, dan tanggung jawab.",
+            "image": "assets/img/art-flag.svg",
+            "theme": "thumb--1",
+            "wide": true
+        },
+        {
+            "title": "Literasi pagi 15 menit",
+            "caption": "Literasi pagi",
+            "subtitle": "15 menit membaca",
+            "category": "akademik",
+            "description": "Siswa membaca buku pilihan sebelum pembelajaran dimulai, lalu berbagi cerita di depan kelas untuk melatih keberanian.",
+            "image": "assets/img/art-book.svg",
+            "theme": "thumb--3",
+            "wide": false
+        },
+        {
+            "title": "Pentas seni akhir tahun",
+            "caption": "Pentas seni",
+            "subtitle": "Tari daerah",
+            "category": "ekstrakurikuler",
+            "description": "Penampilan tari daerah dan paduan suara siswa sebagai puncak kegiatan seni sekaligus perayaan akhir tahun ajaran.",
+            "image": "assets/img/art-art.svg",
+            "theme": "thumb--4",
+            "wide": false
+        },
+        {
+            "title": "Latihan pramuka siaga",
+            "caption": "Pramuka",
+            "subtitle": "Latihan mingguan",
+            "category": "ekstrakurikuler",
+            "description": "Latihan kepramukaan rutin setiap Senin sore, berisi permainan ketangkasan, tali-temali, dan kerja sama kelompok.",
+            "image": "assets/img/art-scout.svg",
+            "theme": "thumb--6",
+            "wide": false
+        },
+        {
+            "title": "Futsal dan atletik",
+            "caption": "Olahraga",
+            "subtitle": "Futsal & atletik",
+            "category": "ekstrakurikuler",
+            "description": "Kegiatan olahraga untuk menjaga kebugaran sekaligus menyiapkan tim sekolah mengikuti O2SN tingkat kecamatan.",
+            "image": "assets/img/art-sport.svg",
+            "theme": "thumb--5",
+            "wide": false
+        },
+        {
+            "title": "Salat zuhur berjamaah",
+            "caption": "Salat berjamaah",
+            "subtitle": "Musala sekolah",
+            "category": "keagamaan",
+            "description": "Pembiasaan salat berjamaah di musala sekolah untuk menanamkan kedisiplinan ibadah dan kebersamaan siswa.",
+            "image": "assets/img/art-mosque.svg",
+            "theme": "thumb--2",
+            "wide": false
+        },
+        {
+            "title": "Pesantren kilat Ramadan",
+            "caption": "Pesantren kilat",
+            "subtitle": "Ramadan",
+            "category": "keagamaan",
+            "description": "Kegiatan pesantren kilat berisi ceramah, tadarus, dan lomba hafalan surah pendek selama bulan Ramadan.",
+            "image": "assets/img/art-book.svg",
+            "theme": "thumb--1",
+            "wide": false
+        },
+        {
+            "title": "Kelas digital",
+            "caption": "Kelas digital",
+            "subtitle": "Belajar TIK",
+            "category": "fasilitas",
+            "description": "Pemanfaatan komputer dan proyektor untuk pembelajaran yang interaktif dan menyenangkan.",
+            "image": "assets/img/art-computer.svg",
+            "theme": "thumb--3",
+            "wide": false
+        },
+        {
+            "title": "Perpustakaan sekolah",
+            "caption": "Perpustakaan",
+            "subtitle": "Pojok baca",
+            "category": "fasilitas",
+            "description": "Perpustakaan menyediakan buku cerita, pelajaran, dan pengayaan untuk mendukung budaya literasi siswa.",
+            "image": "assets/img/art-book.svg",
+            "theme": "thumb--2",
+            "wide": false
+        },
+        {
+            "title": "Juara II cerdas cermat",
+            "caption": "Cerdas cermat",
+            "subtitle": "Juara II",
+            "category": "prestasi",
+            "description": "Tim cerdas cermat sekolah meraih juara II tingkat kecamatan setelah berlatih bersama guru pembina.",
+            "image": "assets/img/art-trophy.svg",
+            "theme": "thumb--2",
+            "wide": false
+        },
+        {
+            "title": "Kerja bakti warga sekolah",
+            "caption": "Kerja bakti",
+            "subtitle": "Gotong royong",
+            "category": "sosial",
+            "description": "Guru, siswa, dan orang tua bergotong royong membersihkan lingkungan sekolah agar tetap nyaman dan sehat.",
+            "image": "assets/img/art-heart.svg",
+            "theme": "thumb--6",
+            "wide": false
+        }
+    ]
+}

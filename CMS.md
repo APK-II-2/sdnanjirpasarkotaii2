@@ -1,0 +1,196 @@
+# Panduan Admin (CMS)
+
+Website ini punya panel admin agar berita, kegiatan, dan galeri bisa diperbarui tanpa mengedit HTML. Semua isi disimpan sebagai file JSON di folder `content/`, lalu situs membacanya saat dibuka.
+
+> **Penting soal password.** Panel admin **tidak memakai password `sdnapkii2`**. CMS berbasis Git harus menulis ke repositori GitHub, jadi login memakai akun GitHub/Turbo atau tautan email. Password `sdnapkii2` lemah dan sudah pernah ditulis di percakapan, sehingga **jangan** dipakai untuk admin dan **jangan** disimpan di file situs (semua file di sini bisa dibaca publik). Gunakan password baru yang kuat + verifikasi dua langkah (2FA).
+
+Ada dua pilihan admin. **Pilih salah satu saja** — keduanya mengedit file JSON yang sama.
+
+| | Opsi A — Pages CMS | Opsi B — Decap CMS |
+| --- | --- | --- |
+| Alamat admin | `https://app.pagescms.org` | `https://sdnapkii2.netlify.app/admin/` |
+| Bahasa | Inggris (label kolom tetap Indonesia) | Indonesia |
+| Login | Akun GitHub | Akun Decap Turbo |
+| Mengundang guru lain | Gratis, lewat email (tanpa akun GitHub) | Gratis hanya 1 akun; beberapa akun perlu paket Pro |
+| Server tambahan | Tidak ada | Tidak ada (auth diurus Turbo) |
+| Cocok untuk | Sekolah yang ingin beberapa guru ikut mengedit | Sekolah yang ingin tampilan admin berbahasa Indonesia |
+
+**Rekomendasi:** mulai dengan **Opsi A (Pages CMS)** karena paling mudah dan bisa mengundang beberapa guru tanpa biaya. Opsi B tetap tersedia di folder `admin/` jika tampilan berbahasa Indonesia lebih penting.
+
+---
+
+## Sebelum memilih: situs harus ada di GitHub
+
+Kedua opsi membutuhkan repositori GitHub karena CMS menyimpan perubahan sebagai commit. Hosting Netlify sebaiknya juga terhubung ke repositori itu agar setiap simpanan langsung terbit.
+
+1. Buat akun GitHub atas nama sekolah (gunakan email resmi sekolah).
+2. Buat repositori baru, misalnya `website-sekolah` (boleh publik atau privat).
+3. Unggah **isi** folder `website-sekolah` sebagai root repositori — bukan foldernya. Pastikan `index.html` berada di halaman utama repositori.
+4. Di Netlify: **Add new site → Import an existing project → GitHub**, pilih repositori tersebut.
+5. Isi pengaturan deploy:
+   - **Build command:** kosongkan
+   - **Publish directory:** `.`
+   - **Branch:** `main`
+6. Setelah deploy selesai, buka **Site configuration → Site details → Change site name** dan pakai `sdnanjirpasarkotaii2` (atau sesuaikan domain dengan `php tools/set-domain.php`).
+
+Setiap kali CMS menyimpan perubahan, GitHub mendapat commit baru dan Netlify otomatis menerbitkan ulang situs (biasanya < 1 menit).
+
+---
+
+## Opsi A — Pages CMS (disarankan)
+
+### 1. Aktifkan
+
+File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diubah.
+
+### 2. Hubungkan repositori
+
+1. Buka [app.pagescms.org](https://app.pagescms.org) dan **Sign in with GitHub**.
+2. Pilih **Open a project** → pasang **Pages CMS GitHub App** pada akun/organisasi sekolah.
+3. Pilih repositori `website-sekolah`.
+4. Jika `.pages.yml` terbaca, menu **Berita**, **Kegiatan**, dan **Galeri** akan muncul di sidebar.
+
+### 3. Undang guru/operator
+
+1. Buka proyek → **Collaborators** → **Invite collaborator**.
+2. Masukkan email guru/operator, kirim undangan.
+3. Mereka membuka tautan di email, masuk dengan alamat email tersebut, lalu bisa mengedit tanpa akun GitHub.
+
+### 4. Mengedit
+
+- **Berita:** tambah/edit item, isi judul, tanggal, kategori, ringkasan, isi, gambar, dan tandai satu berita utama.
+- **Kegiatan:** tambah/edit kegiatan beserta kategori dan info tambahan (jadwal, peserta, lokasi).
+- **Galeri:** tambah/edit momen, keterangan, kategori, dan gambar.
+- Tombol simpan membuat satu commit. Tunggu Netlify selesai deploy, lalu muat ulang situs.
+
+> Catatan: antarmuka Pages CMS berbahasa Inggris, tetapi nama kolom yang tampil sudah berbahasa Indonesia. Jika ingin antarmuka Indonesia, gunakan Opsi B.
+
+---
+
+## Opsi B — Decap CMS + Decap Turbo
+
+Panel ada di `/admin/` dan memakai Decap CMS. Login diurus **Decap Turbo** (paket gratis: 1 situs + 1 akun admin). Tidak perlu membuat server OAuth sendiri.
+
+### 1. Buat akun Turbo
+
+1. Buka [turbo.decapcms.org/signup](https://turbo.decapcms.org/signup).
+2. Daftar dengan email sekolah dan password kuat (boleh juga dengan GitHub/Google).
+3. Aktifkan 2FA pada akun email/GitHub yang dipakai.
+
+### 2. Hubungkan GitHub dan buat situs
+
+1. Di Turbo, buka **Git connection** → pasang **Turbo GitHub App** pada repositori sekolah.
+2. Buka **Sites → Create site**, lalu isi:
+   - **Git provider:** GitHub
+   - **Repo:** `username/website-sekolah`
+   - **Branch:** `main`
+   - **Config path:** `admin/config.yml`
+   - **Admin interface URL:**
+     ```
+     https://sdnapkii2.netlify.app/admin/
+     ```
+     Tambahkan juga alamat domain resmi nanti, satu per baris.
+3. Setelah situs dibuat, buka tab **Overview** dan salin **Site ID** (berupa UUID).
+
+### 3. Pasang Site ID
+
+Buka `admin/config.yml`, ganti:
+
+```yaml
+backend:
+  name: turbo-github
+  turbo_site_id: GANTI-SITE-ID
+```
+
+dengan Site ID dari Turbo, lalu commit. Tunggu Netlify selesai deploy.
+
+### 4. Masuk dan mengedit
+
+1. Buka `https://sdnapkii2.netlify.app/admin/`.
+2. Klik **Login with Turbo**, masuk dengan akun tadi.
+3. Pilih **Berita**, **Kegiatan**, atau **Galeri**, edit, lalu **Publish**.
+4. Perubahan masuk ke GitHub dan Netlify menerbitkan ulang situs.
+
+### Batas paket gratis
+
+Paket gratis Turbo hanya **1 situs + 1 akun**. Jika beberapa guru perlu login masing-masing, gunakan Opsi A (Pages CMS) atau pertimbangkan paket Pro Turbo.
+
+---
+
+## Yang bisa dan belum bisa diedit lewat CMS
+
+| Bagian | Cara mengedit |
+| --- | --- |
+| Berita | CMS → `content/berita.json` |
+| Kegiatan | CMS → `content/kegiatan.json` |
+| Galeri | CMS → `content/galeri.json` |
+| Profil, PPDB, Kontak, sambutan, statistik | Masih berupa HTML di `profil.html`, `ppdb.html`, `kontak.html`, `index.html` |
+| Menu, logo, warna, footer | HTML/CSS (`assets/css/style.css`, semua file `.html`) |
+
+Untuk mengubah teks halaman non-CMS, edit file HTML terkait. Blok header/footer diulang di setiap halaman, jadi jika mengubah menu, ubah di semua file.
+
+---
+
+## Gambar
+
+- Unggahan CMS disimpan di `assets/img/uploads/`.
+- Gunakan JPG/WebP/PNG, lebar sekitar 1200 px, ukuran < 300 KB agar situs tetap cepat.
+- Jika sebuah item tidak punya gambar, kartu memakai warna tema (`thumb--1` sampai `thumb--6`) dan ilustrasi bawaan.
+- Gambar SVG bawaan adalah ilustrasi pengganti, bukan foto asli sekolah.
+
+---
+
+## Pratinjau lokal
+
+- **Klik dua kali `index.html` (`file://`):** situs memakai konten statis yang tertanam di HTML. Perubahan CMS **tidak** akan terlihat di sini.
+- **Ingin melihat hasil JSON:** jalankan dari folder `website-sekolah`:
+
+  ```bash
+  php -S 127.0.0.1:8767 -t .
+  ```
+
+  lalu buka `http://127.0.0.1:8767`. Halaman Berita/Kegiatan/Galeri akan membaca `content/*.json`.
+
+Jika JavaScript dimatikan atau JSON gagal dimuat, situs otomatis kembali memakai konten statis di HTML — halaman tetap tampil.
+
+---
+
+## Alur publikasi
+
+```
+Admin (Pages CMS / Decap)
+        │ simpan
+        ▼
+GitHub (commit ke content/*.json + gambar)
+        │ webhook
+        ▼
+Netlify (deploy otomatis)
+        │
+        ▼
+Situs diperbarui (muat ulang / Ctrl+F5 jika masih terlihat lama)
+```
+
+---
+
+## Jika ada masalah
+
+| Gejala | Penyebab & solusi |
+| --- | --- |
+| Muncul halaman **Login Redirect** Netlify | Situs dilindungi **Netlify Edge Access** (password situs). Masukkan password situs tersebut, atau matikan proteksi di Netlify bila ingin situs publik. Password ini hanya untuk membuka situs, bukan untuk mengedit. |
+| `/admin/` kosong atau layar putih | CDN Decap diblokir/jaringan lambat. Muat ulang; coba jaringan lain. Pastikan `admin/config.yml` valid. |
+| Login Turbo gagal | `turbo_site_id` salah, atau Admin interface URL di Turbo tidak sama dengan alamat asal situs. Perbaiki di dashboard Turbo. |
+| Config error di Turbo | **Config path** harus `admin/config.yml` dan file itu harus ada di branch `main`. |
+| Pages CMS tidak menampilkan menu | `.pages.yml` harus berada di **root repositori**. Cek juga tab **Configuration** untuk pesan validasi. |
+| Simpan berhasil tetapi situs belum berubah | Tunggu deploy Netlify selesai (tab **Deploys**), lalu muat ulang dengan Ctrl+F5. |
+| Gambar tidak muncul | Pastikan file ada di `assets/img/uploads/` dan path di JSON diawali `assets/img/uploads/`. |
+| Perubahan tidak terlihat saat buka `file://` | Normal. Konten dinamis hanya dimuat lewat server/ hosting. |
+
+---
+
+## Keamanan
+
+- Jangan menaruh password di `admin/config.yml`, JavaScript, atau file lain di folder situs — semuanya dapat dibaca publik.
+- Aktifkan 2FA pada akun GitHub, Netlify, dan Turbo/Pages CMS.
+- Beri akses hanya kepada guru/operator yang membutuhkan.
+- Jika ada akun yang tidak lagi bertugas, cabut aksesnya di GitHub/Pages CMS/Turbo.
+- Formulir PPDB dan Kontak masih simulasi di browser; belum mengirim data ke mana pun.

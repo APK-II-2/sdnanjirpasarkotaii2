@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ikon olahraga">
+  <circle cx="60" cy="60" r="36" fill="#fff"/>
+  <circle cx="60" cy="60" r="36" fill="none" stroke="#f5a524" stroke-width="4"/>
+  <path d="M60 24v72M24 60h72" stroke="#0b3d2e" stroke-width="4" opacity=".2"/>
+  <path d="M34 34c14 10 38 10 52 0M34 86c14-10 38-10 52 0" stroke="#0b3d2e" stroke-width="4" opacity=".2" fill="none" stroke-linecap="round"/>
+</svg>

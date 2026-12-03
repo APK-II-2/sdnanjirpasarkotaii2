@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ikon masjid">
+  <path d="M60 16c16 13 26 28 26 42H34c0-14 10-29 26-42z" fill="#fff"/>
+  <rect x="34" y="62" width="52" height="34" rx="6" fill="#fff" opacity=".8"/>
+  <path d="M52 96V80c0-5 3.6-9 8-9s8 4 8 9v16" fill="#f5a524"/>
+  <path d="M26 96h68v8H26z" fill="#fff" opacity=".55"/>
+  <circle cx="60" cy="42" r="4" fill="#f5a524"/>
+  <circle cx="94" cy="30" r="5.5" fill="#f5a524" opacity=".9"/>
+</svg>

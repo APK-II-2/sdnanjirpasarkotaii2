@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ikon upacara bendera">
+  <path d="M34 20v78" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M40 25h48l-9 13 9 13H40z" fill="#fff"/>
+  <path d="M40 25h48l-9 13H40z" fill="#f5a524"/>
+  <ellipse cx="60" cy="98" rx="38" ry="7" fill="#fff" opacity=".35"/>
+</svg>

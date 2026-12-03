@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ikon buku">
+  <path d="M18 30c14-6 28-5 42 4v62c-14-9-28-10-42-4z" fill="#fff"/>
+  <path d="M102 30c-14-6-28-5-42 4v62c14-9 28-10 42-4z" fill="#fff" opacity=".68"/>
+  <path d="M60 34v62" stroke="#0b3d2e" stroke-width="4" opacity=".22"/>
+  <path d="M30 48c8-2 16-1 23 4M30 62c8-2 16-1 23 4M90 48c-8-2-16-1-23 4M90 62c-8-2-16-1-23 4" stroke="#0b3d2e" stroke-width="3.4" stroke-linecap="round" opacity=".18" fill="none"/>
+  <path d="M74 26v28l8-7 8 7V29z" fill="#f5a524"/>
+</svg>
