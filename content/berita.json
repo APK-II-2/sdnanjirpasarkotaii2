@@ -1,48 +1,81 @@
 {
-  "items": [
-    {
-      "excerpt": "Upacara bendera, pembacaan puisi, dan pentas seni siswa mewarnai peringatan Hardiknas dengan tema Bergerak Bersama, Lanjutkan Merdeka Belajar.",
-      "body": "SD Negeri Anjir Pasar Kota II.2 menggelar upacara bendera dan pentas seni dalam rangka memperingati Hari Pendidikan Nasional 2026. Kegiatan berlangsung di halaman sekolah dan diikuti oleh seluruh siswa, guru, serta tenaga kependidikan.\n\nDalam sambutannya, kepala sekolah mengingatkan bahwa semangat Merdeka Belajar berarti memberi ruang bagi setiap anak untuk tumbuh sesuai potensinya. Belajar tidak hanya tentang nilai, tetapi juga tentang sikap dan karakter.\n\nRangkaian acara ditutup dengan penampilan tari daerah, pembacaan puisi oleh siswa kelas V, dan pemberian penghargaan bagi siswa teladan pada semester ini.",
-      "theme": "thumb--1",
-      "featured": true,
-      "date": "2026-05-02",
-      "read_time": 3,
-      "title": "Peringatan Hari Pendidikan Nasional 2026",
-      "image": "assets/img/art-flag.svg",
-      "category": "berita"
-    },
-    {
-      "excerpt": "Setiap pagi siswa membaca buku pilihan selama 15 menit untuk menumbuhkan kecintaan pada bacaan.",
-      "body": "Mulai semester ini, seluruh kelas melaksanakan kegiatan membaca selama 15 menit sebelum pembelajaran dimulai. Siswa bebas memilih buku dari pojok baca kelas atau perpustakaan.\n\nSetelah membaca, beberapa siswa bergiliran menceritakan kembali isi bacaan di depan kelas. Kegiatan ini melatih pemahaman, keberanian berbicara, dan kemampuan menyimak teman.\n\nSekolah juga mengajak orang tua mendampingi anak membaca di rumah minimal 10 menit setiap hari agar kebiasaan baik ini berlanjut.",
-      "theme": "thumb--3",
-      "featured": false,
-      "date": "2026-04-05",
-      "read_time": 2,
-      "title": "Gerakan Literasi 15 Menit Sebelum Belajar",
-      "image": "assets/img/art-book.svg",
-      "category": "program"
-    },
-    {
-      "excerpt": "Pendaftaran murid baru gelombang I dibuka 1–31 Mei 2026. Kuota terbatas untuk dua rombongan belajar.",
-      "body": "",
-      "theme": "thumb--6",
-      "featured": false,
-      "date": "2026-05-01",
-      "read_time": 2,
-      "title": "PPDB Tahun Ajaran 2026/2027 Resmi Dibuka",
-      "image": "assets/img/art-scout.svg",
-      "category": "pengumuman"
-    },
-    {
-      "excerpt": "Orang tua dan warga sekitar berbagi cerita tentang profesi mereka untuk memperluas wawasan siswa.",
-      "body": "Program Kelas Inspirasi menghadirkan petani, pedagang, bidan, dan aparat desa untuk berbagi pengalaman kerja kepada siswa. Kegiatan ini bertujuan memperkenalkan beragam profesi sejak dini.\n\nSiswa diajak bertanya langsung, mencoba alat kerja sederhana, dan menuliskan cita-cita mereka. Suasana kelas menjadi hidup dan penuh rasa ingin tahu.\n\nSekolah berencana menjadikan Kelas Inspirasi sebagai agenda rutin setiap semester dengan melibatkan lebih banyak orang tua dan tokoh masyarakat.",
-      "theme": "thumb--5",
-      "featured": false,
-      "date": "2026-02-12",
-      "read_time": 2,
-      "title": "Kelas Inspirasi: Belajar dari Profesi Sekitar",
-      "image": "assets/img/art-computer.svg",
-      "category": "program"
-    }
-  ]
+    "items": [
+        {
+            "title": "Peringatan Hari Pendidikan Nasional 2026",
+            "date": "2026-05-02",
+            "category": "berita",
+            "excerpt": "Upacara bendera, pembacaan puisi, dan pentas seni siswa mewarnai peringatan Hardiknas dengan tema Bergerak Bersama, Lanjutkan Merdeka Belajar.",
+            "body": "SD Negeri Anjir Pasar Kota II.2 menggelar upacara bendera dan pentas seni dalam rangka memperingati Hari Pendidikan Nasional 2026. Kegiatan berlangsung di halaman sekolah dan diikuti oleh seluruh siswa, guru, serta tenaga kependidikan.\n\nDalam sambutannya, kepala sekolah mengingatkan bahwa semangat Merdeka Belajar berarti memberi ruang bagi setiap anak untuk tumbuh sesuai potensinya. Belajar tidak hanya tentang nilai, tetapi juga tentang sikap dan karakter.\n\nRangkaian acara ditutup dengan penampilan tari daerah, pembacaan puisi oleh siswa kelas V, dan pemberian penghargaan bagi siswa teladan pada semester ini.",
+            "image": "assets/img/art-flag.svg",
+            "theme": "thumb--1",
+            "read_time": 3,
+            "featured": true
+        },
+        {
+            "title": "Juara II Lomba Cerdas Cermat Tingkat Kecamatan",
+            "date": "2026-04-18",
+            "category": "prestasi",
+            "excerpt": "Tiga siswa kelas V berhasil meraih juara II dalam lomba cerdas cermat antar-SD se-Kecamatan Anjir Pasar.",
+            "body": "Tim cerdas cermat SD Negeri Anjir Pasar Kota II.2 berhasil meraih juara II pada lomba tingkat kecamatan yang diikuti oleh belasan sekolah dasar. Tim terdiri dari tiga siswa kelas V yang dibimbing oleh guru kelas dan pembina akademik.\n\nPersiapan dilakukan selama dua pekan dengan latihan soal, diskusi kelompok, dan simulasi lomba. Selain kemampuan akademik, siswa dilatih untuk tenang, cepat, dan percaya diri dalam menjawab.\n\nKepala sekolah menyampaikan apresiasi kepada siswa dan guru pembina. Prestasi ini diharapkan memotivasi siswa lain untuk terus belajar dan berani mencoba.",
+            "image": "assets/img/art-trophy.svg",
+            "theme": "thumb--2",
+            "read_time": 2,
+            "featured": false
+        },
+        {
+            "title": "Gerakan Literasi 15 Menit Sebelum Belajar",
+            "date": "2026-04-05",
+            "category": "program",
+            "excerpt": "Setiap pagi siswa membaca buku pilihan selama 15 menit untuk menumbuhkan kecintaan pada bacaan.",
+            "body": "Mulai semester ini, seluruh kelas melaksanakan kegiatan membaca selama 15 menit sebelum pembelajaran dimulai. Siswa bebas memilih buku dari pojok baca kelas atau perpustakaan.\n\nSetelah membaca, beberapa siswa bergiliran menceritakan kembali isi bacaan di depan kelas. Kegiatan ini melatih pemahaman, keberanian berbicara, dan kemampuan menyimak teman.\n\nSekolah juga mengajak orang tua mendampingi anak membaca di rumah minimal 10 menit setiap hari agar kebiasaan baik ini berlanjut.",
+            "image": "assets/img/art-book.svg",
+            "theme": "thumb--3",
+            "read_time": 2,
+            "featured": false
+        },
+        {
+            "title": "PPDB Tahun Ajaran 2026/2027 Resmi Dibuka",
+            "date": "2026-05-01",
+            "category": "pengumuman",
+            "excerpt": "Pendaftaran murid baru gelombang I dibuka 1–31 Mei 2026. Kuota terbatas untuk dua rombongan belajar.",
+            "body": "",
+            "image": "assets/img/art-scout.svg",
+            "theme": "thumb--6",
+            "read_time": 2,
+            "featured": false
+        },
+        {
+            "title": "Peringatan Isra Mikraj di Musala Sekolah",
+            "date": "2026-02-27",
+            "category": "berita",
+            "excerpt": "Ceramah keagamaan dan lomba hafalan surah pendek memeriahkan peringatan Isra Mikraj bersama siswa.",
+            "body": "Kegiatan peringatan Isra Mikraj dilaksanakan di musala sekolah dan diikuti oleh siswa kelas III hingga VI. Acara diawali dengan pembacaan surah pendek dan salat berjamaah.\n\nGuru pendidikan agama Islam menyampaikan ceramah tentang pentingnya salat dan akhlak mulia dalam kehidupan sehari-hari. Siswa tampak antusias mengikuti kuis dan lomba hafalan.\n\nKegiatan ditutup dengan makan bersama bekal sehat yang dibawa siswa dari rumah, mempererat kebersamaan antar-kelas.",
+            "image": "assets/img/art-mosque.svg",
+            "theme": "thumb--4",
+            "read_time": 2,
+            "featured": false
+        },
+        {
+            "title": "Kelas Inspirasi: Belajar dari Profesi Sekitar",
+            "date": "2026-02-12",
+            "category": "program",
+            "excerpt": "Orang tua dan warga sekitar berbagi cerita tentang profesi mereka untuk memperluas wawasan siswa.",
+            "body": "Program Kelas Inspirasi menghadirkan petani, pedagang, bidan, dan aparat desa untuk berbagi pengalaman kerja kepada siswa. Kegiatan ini bertujuan memperkenalkan beragam profesi sejak dini.\n\nSiswa diajak bertanya langsung, mencoba alat kerja sederhana, dan menuliskan cita-cita mereka. Suasana kelas menjadi hidup dan penuh rasa ingin tahu.\n\nSekolah berencana menjadikan Kelas Inspirasi sebagai agenda rutin setiap semester dengan melibatkan lebih banyak orang tua dan tokoh masyarakat.",
+            "image": "assets/img/art-computer.svg",
+            "theme": "thumb--5",
+            "read_time": 2,
+            "featured": false
+        },
+        {
+            "title": "Atlet Sekolah Raih Medali O2SN Kecamatan",
+            "date": "2026-01-21",
+            "category": "prestasi",
+            "excerpt": "Siswa kelas VI berhasil meraih medali perak pada cabang atletik nomor lari cepat tingkat kecamatan.",
+            "body": "Siswa kelas VI berhasil meraih medali perak pada cabang atletik nomor lari cepat dalam Olimpiade Olahraga Siswa Nasional tingkat kecamatan.\n\nLatihan rutin setiap Rabu bersama guru PJOK menjadi kunci kesiapan fisik dan mental. Selain latihan di sekolah, siswa juga berlatih mandiri di rumah dengan pendampingan orang tua.\n\nPrestasi ini menjadi penyemangat bagi tim olahraga sekolah untuk terus berlatih dan mengikuti kompetisi berikutnya.",
+            "image": "assets/img/art-sport.svg",
+            "theme": "thumb--1",
+            "read_time": 2,
+            "featured": false
+        }
+    ]
 }
