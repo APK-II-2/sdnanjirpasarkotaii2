@@ -13,7 +13,7 @@
 
   // Saat dibuka langsung lewat file://, fetch diblokir browser.
   // Konten statis di HTML sudah cukup, jadi lewati pengambilan data.
-  if (!page || location.protocol === "file:") {
+  if (location.protocol === "file:") {
     window.__contentReady = Promise.resolve(false);
     return;
   }
@@ -403,6 +403,70 @@
     grid.replaceChildren(frag);
   }
 
+  /* ---------- Kontak ---------- */
+  const phoneHref = (value) => {
+    let digits = String(value || "").replace(/[^\d+]/g, "");
+    if (digits.startsWith("0")) digits = "+62" + digits.slice(1);
+    else if (!digits.startsWith("+")) digits = "+62" + digits;
+    return "tel:" + digits;
+  };
+
+  const whatsappHref = (value) => {
+    let digits = String(value || "").replace(/\D/g, "");
+    if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+    return "https://wa.me/" + digits;
+  };
+
+  function renderKontak(data) {
+    if (!data) return;
+
+    document.querySelectorAll("[data-kontak-alamat]").forEach((node) => {
+      if (data.alamat) node.textContent = data.alamat;
+    });
+    document.querySelectorAll("[data-kontak-alamat-singkat]").forEach((node) => {
+      if (data.alamatSingkat || data.alamat) node.textContent = data.alamatSingkat || data.alamat;
+    });
+    document.querySelectorAll("[data-kontak-telepon]").forEach((node) => {
+      if (!data.telepon) return;
+      node.textContent = data.telepon;
+      if (node.tagName === "A") node.setAttribute("href", phoneHref(data.telepon));
+    });
+    document.querySelectorAll("[data-kontak-whatsapp]").forEach((node) => {
+      if (!data.whatsapp) return;
+      node.textContent = data.whatsapp;
+      if (node.tagName === "A") node.setAttribute("href", whatsappHref(data.whatsapp));
+    });
+    document.querySelectorAll("[data-kontak-email]").forEach((node) => {
+      if (!data.email) return;
+      node.textContent = data.email;
+      if (node.tagName === "A") node.setAttribute("href", "mailto:" + data.email);
+    });
+
+    const setLines = (selector, value) => {
+      if (!value) return;
+      document.querySelectorAll(selector).forEach((node) => {
+        node.replaceChildren();
+        String(value).split(/\r?\n/).forEach((line, index) => {
+          if (index) node.appendChild(document.createElement("br"));
+          node.appendChild(document.createTextNode(line));
+        });
+      });
+    };
+    setLines("[data-kontak-jam]", data.jamLayanan);
+    document.querySelectorAll("[data-kontak-jam-singkat]").forEach((node) => {
+      if (data.jamSingkat || data.jamLayanan) {
+        node.textContent = data.jamSingkat || String(data.jamLayanan).split(/\r?\n/)[0];
+      }
+    });
+
+    const map = document.querySelector("[data-kontak-peta]");
+    if (map && data.peta) {
+      map.src = /^https?:\/\//i.test(data.peta)
+        ? data.peta
+        : "https://www.google.com/maps?q=" + encodeURIComponent(data.peta) + "&output=embed";
+    }
+  }
+
   /* ---------- Pemuat ---------- */
   const fetchJson = (url, options) =>
     fetch(url, options).then((response) => {
@@ -424,26 +488,35 @@
   };
 
   const job = (async () => {
+    const tasks = [load("kontak").then(renderKontak).catch(() => null)];
+
     if (page === "berita") {
-      const data = await load("berita");
-      if (Array.isArray(data.items)) renderBerita(data.items);
+      tasks.push(load("berita").then((data) => {
+        if (Array.isArray(data.items)) renderBerita(data.items);
+      }));
     } else if (page === "home") {
-      const [berita, guru] = await Promise.all([
+      tasks.push(Promise.all([
         load("berita"),
         load("guru").catch(() => null),
-      ]);
-      if (Array.isArray(berita.items)) renderHomeNews(berita.items);
-      if (guru) renderKepalaSekolah(guru.kepalaSekolah);
+      ]).then(([berita, guru]) => {
+        if (Array.isArray(berita.items)) renderHomeNews(berita.items);
+        if (guru) renderKepalaSekolah(guru.kepalaSekolah);
+      }));
     } else if (page === "profil") {
-      const data = await load("guru");
-      renderGuru(data.kepalaSekolah, data.guru);
+      tasks.push(load("guru").then((data) => {
+        renderGuru(data.kepalaSekolah, data.guru);
+      }));
     } else if (page === "kegiatan") {
-      const data = await load("kegiatan");
-      if (Array.isArray(data.items)) renderKegiatan(data.items);
+      tasks.push(load("kegiatan").then((data) => {
+        if (Array.isArray(data.items)) renderKegiatan(data.items);
+      }));
     } else if (page === "galeri") {
-      const data = await load("galeri");
-      if (Array.isArray(data.items)) renderGaleri(data.items);
+      tasks.push(load("galeri").then((data) => {
+        if (Array.isArray(data.items)) renderGaleri(data.items);
+      }));
     }
+
+    await Promise.all(tasks);
     return true;
   })().catch((error) => {
     console.warn("[konten] Konten dinamis tidak dimuat, memakai konten statis.", error.message);
