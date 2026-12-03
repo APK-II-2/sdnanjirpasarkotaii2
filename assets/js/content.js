@@ -49,15 +49,17 @@
   // Di situs yang sudah dipublikasikan, konten dibaca langsung dari GitHub
   // agar perubahan CMS langsung tampil tanpa menunggu deploy ulang Netlify.
   // Saat pengembangan lokal, konten tetap dibaca dari folder content/.
-  const GITHUB_CONTENT_BASE = "https://raw.githubusercontent.com/APK-II-2/sdnanjirpasarkotaii2/main/";
+  const GITHUB_REPO = "APK-II-2/sdnanjirpasarkotaii2";
+  const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/" + GITHUB_REPO + "/main/";
+  const GITHUB_API_BASE = "https://api.github.com/repos/" + GITHUB_REPO + "/contents/";
   const isLocalHost =
     location.protocol === "file:" ||
     /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
-  const contentBase = isLocalHost ? "" : GITHUB_CONTENT_BASE;
+  const loadRemote = !isLocalHost;
   const assetUrl = (src) => {
-    if (!contentBase || !src) return src;
+    if (!loadRemote || !src) return src;
     const clean = src.replace(/^\.?\//, "");
-    return /^assets\/img\/uploads\//.test(clean) ? GITHUB_CONTENT_BASE + clean : src;
+    return /^assets\/img\/uploads\//.test(clean) ? GITHUB_RAW_BASE + clean : src;
   };
 
   const svgIcon = (name) => {
@@ -402,23 +404,23 @@
   }
 
   /* ---------- Pemuat ---------- */
-  const load = (name) => {
-    const localUrl = "content/" + name + ".json";
-    if (!contentBase) return fetch(localUrl, { cache: "no-cache" }).then((response) => {
-      if (!response.ok) throw new Error(name + ".json: HTTP " + response.status);
+  const fetchJson = (url, options) =>
+    fetch(url, options).then((response) => {
+      if (!response.ok) throw new Error(url + ": HTTP " + response.status);
       return response.json();
     });
-    return fetch(contentBase + localUrl + "?t=" + Date.now(), { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) throw new Error(name + ".json: HTTP " + response.status);
-        return response.json();
-      })
-      .catch(() =>
-        fetch(localUrl, { cache: "no-cache" }).then((response) => {
-          if (!response.ok) throw new Error(name + ".json: HTTP " + response.status);
-          return response.json();
-        })
-      );
+
+  const load = (name) => {
+    const localUrl = "content/" + name + ".json";
+    if (!loadRemote) return fetchJson(localUrl, { cache: "no-cache" });
+    // GitHub API selalu memberi isi terbaru (cache 60 detik), sedangkan
+    // raw.githubusercontent.com bisa tertinggal sampai 5 menit.
+    return fetchJson(GITHUB_API_BASE + localUrl + "?ref=main&t=" + Date.now(), {
+      headers: { Accept: "application/vnd.github.raw" },
+      cache: "no-store",
+    })
+      .catch(() => fetchJson(GITHUB_RAW_BASE + localUrl + "?t=" + Date.now(), { cache: "no-store" }))
+      .catch(() => fetchJson(localUrl, { cache: "no-cache" }));
   };
 
   const job = (async () => {
