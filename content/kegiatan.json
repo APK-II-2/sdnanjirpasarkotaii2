@@ -1,157 +1,123 @@
 {
-    "items": [
+  "items": [
+    {
+      "title": "Upacara & peringatan hari besar",
+      "category": "akademik",
+      "description": "Upacara bendera setiap Senin serta peringatan hari besar nasional untuk menumbuhkan rasa cinta tanah air.",
+      "image": "assets/img/art-flag.svg",
+      "theme": "thumb--1",
+      "meta": [
         {
-            "title": "Upacara & peringatan hari besar",
-            "category": "akademik",
-            "description": "Upacara bendera setiap Senin serta peringatan hari besar nasional untuk menumbuhkan rasa cinta tanah air.",
-            "image": "assets/img/art-flag.svg",
-            "theme": "thumb--1",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Setiap Senin"
-                },
-                {
-                    "icon": "users",
-                    "text": "Seluruh siswa"
-                }
-            ]
+          "icon": "calendar",
+          "text": "Setiap Senin"
         },
         {
-            "title": "Literasi pagi 15 menit",
-            "category": "akademik",
-            "description": "Setiap pagi siswa membaca buku pilihan, lalu berbagi cerita di depan kelas untuk melatih keberanian.",
-            "image": "assets/img/art-book.svg",
-            "theme": "thumb--3",
-            "meta": [
-                {
-                    "icon": "clock",
-                    "text": "07.00–07.15"
-                },
-                {
-                    "icon": "book",
-                    "text": "Kelas I–VI"
-                }
-            ]
-        },
-        {
-            "title": "Projek penguatan profil Pancasila",
-            "category": "akademik",
-            "description": "Projek tematik antar-mata pelajaran yang melatih kolaborasi, kreativitas, dan kepedulian terhadap lingkungan.",
-            "image": "assets/img/art-graduation.svg",
-            "theme": "thumb--6",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Dua kali setahun"
-                },
-                {
-                    "icon": "users",
-                    "text": "Kelas IV–VI"
-                }
-            ]
-        },
-        {
-            "title": "Pramuka siaga & penggalang",
-            "category": "ekstrakurikuler",
-            "description": "Latihan kepramukaan rutin, permainan ketangkasan, dan perkemahan untuk melatih kemandirian serta kerja sama.",
-            "image": "assets/img/art-scout.svg",
-            "theme": "thumb--2",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Senin, 14.00"
-                },
-                {
-                    "icon": "users",
-                    "text": "Kelas III–VI"
-                }
-            ]
-        },
-        {
-            "title": "Seni tari & paduan suara",
-            "category": "ekstrakurikuler",
-            "description": "Melestarikan seni daerah melalui latihan tari tradisional dan paduan suara untuk tampil di acara sekolah.",
-            "image": "assets/img/art-art.svg",
-            "theme": "thumb--4",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Selasa, 14.00"
-                },
-                {
-                    "icon": "music",
-                    "text": "Kelas III–VI"
-                }
-            ]
-        },
-        {
-            "title": "Futsal & atletik",
-            "category": "ekstrakurikuler",
-            "description": "Kegiatan olahraga untuk menjaga kebugaran, menumbuhkan sportivitas, dan menyiapkan tim untuk O2SN.",
-            "image": "assets/img/art-sport.svg",
-            "theme": "thumb--5",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Rabu, 14.00"
-                },
-                {
-                    "icon": "users",
-                    "text": "Kelas IV–VI"
-                }
-            ]
-        },
-        {
-            "title": "Salat berjamaah & tahfiz",
-            "category": "keagamaan",
-            "description": "Pembiasaan salat zuhur berjamaah dan setoran hafalan surah pendek dengan bimbingan guru agama.",
-            "image": "assets/img/art-mosque.svg",
-            "theme": "thumb--2",
-            "meta": [
-                {
-                    "icon": "clock",
-                    "text": "Setiap hari"
-                },
-                {
-                    "icon": "users",
-                    "text": "Seluruh siswa"
-                }
-            ]
-        },
-        {
-            "title": "Jumat berbagi & senin bersih",
-            "category": "sosial",
-            "description": "Gerakan kepedulian dengan berbagi bekal sehat dan kerja bakti membersihkan lingkungan sekolah.",
-            "image": "assets/img/art-heart.svg",
-            "theme": "thumb--1",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Jumat pekan ke-2"
-                },
-                {
-                    "icon": "heart",
-                    "text": "Seluruh warga sekolah"
-                }
-            ]
-        },
-        {
-            "title": "Kunjungan & bakti sosial",
-            "category": "sosial",
-            "description": "Kunjungan ke panti asuhan dan warga sekitar untuk menumbuhkan empati serta rasa syukur pada siswa.",
-            "image": "assets/img/art-heart.svg",
-            "theme": "thumb--6",
-            "meta": [
-                {
-                    "icon": "calendar",
-                    "text": "Akhir semester"
-                },
-                {
-                    "icon": "users",
-                    "text": "Perwakilan kelas"
-                }
-            ]
+          "icon": "users",
+          "text": "Seluruh siswa"
         }
-    ]
+      ]
+    },
+    {
+      "title": "Literasi pagi 15 menit",
+      "category": "akademik",
+      "description": "Setiap pagi siswa membaca buku pilihan, lalu berbagi cerita di depan kelas untuk melatih keberanian.",
+      "image": "assets/img/art-book.svg",
+      "theme": "thumb--3",
+      "meta": [
+        {
+          "icon": "clock",
+          "text": "07.00–07.15"
+        },
+        {
+          "icon": "book",
+          "text": "Kelas I–VI"
+        }
+      ]
+    },
+    {
+      "title": "Pramuka siaga & penggalang",
+      "category": "ekstrakurikuler",
+      "description": "Latihan kepramukaan rutin, permainan ketangkasan, dan perkemahan untuk melatih kemandirian serta kerja sama.",
+      "image": "assets/img/art-scout.svg",
+      "theme": "thumb--2",
+      "meta": [
+        {
+          "icon": "calendar",
+          "text": "Senin, 14.00"
+        },
+        {
+          "icon": "users",
+          "text": "Kelas III–VI"
+        }
+      ]
+    },
+    {
+      "title": "Seni tari & paduan suara",
+      "category": "ekstrakurikuler",
+      "description": "Melestarikan seni daerah melalui latihan tari tradisional dan paduan suara untuk tampil di acara sekolah.",
+      "image": "assets/img/art-art.svg",
+      "theme": "thumb--4",
+      "meta": [
+        {
+          "icon": "calendar",
+          "text": "Selasa, 14.00"
+        },
+        {
+          "icon": "music",
+          "text": "Kelas III–VI"
+        }
+      ]
+    },
+    {
+      "title": "Futsal & atletik",
+      "category": "ekstrakurikuler",
+      "description": "Kegiatan olahraga untuk menjaga kebugaran, menumbuhkan sportivitas, dan menyiapkan tim untuk O2SN.",
+      "image": "assets/img/art-sport.svg",
+      "theme": "thumb--5",
+      "meta": [
+        {
+          "icon": "calendar",
+          "text": "Rabu, 14.00"
+        },
+        {
+          "icon": "users",
+          "text": "Kelas IV–VI"
+        }
+      ]
+    },
+    {
+      "title": "Salat berjamaah & tahfiz",
+      "category": "keagamaan",
+      "description": "Pembiasaan salat zuhur berjamaah dan setoran hafalan surah pendek dengan bimbingan guru agama.",
+      "image": "assets/img/art-mosque.svg",
+      "theme": "thumb--2",
+      "meta": [
+        {
+          "icon": "clock",
+          "text": "Setiap hari"
+        },
+        {
+          "icon": "users",
+          "text": "Seluruh siswa"
+        }
+      ]
+    },
+    {
+      "title": "Jumat berbagi & senin bersih",
+      "category": "sosial",
+      "description": "Gerakan kepedulian dengan berbagi bekal sehat dan kerja bakti membersihkan lingkungan sekolah.",
+      "image": "assets/img/art-heart.svg",
+      "theme": "thumb--1",
+      "meta": [
+        {
+          "icon": "calendar",
+          "text": "Jumat pekan ke-2"
+        },
+        {
+          "icon": "heart",
+          "text": "Seluruh warga sekolah"
+        }
+      ]
+    }
+  ]
 }
