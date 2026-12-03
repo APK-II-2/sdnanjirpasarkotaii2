@@ -2,10 +2,11 @@
 # Konfigurasi Decap CMS — SD Negeri Anjir Pasar Kota II.2
 # ---------------------------------------------------------
 # Login memakai Decap Turbo (gratis 1 situs + 1 akun admin).
-# SEBELUM DIPAKAI:
+# Site ID sudah diisi. Jika site dibuat ulang di Turbo, ganti
+# turbo_site_id dengan Site ID baru dari Overview tab.
 # 1. Buat akun di https://turbo.decapcms.org/signup
 # 2. Hubungkan GitHub, buat situs, lalu salin Site ID.
-# 3. Ganti GANTI-SITE-ID di bawah dengan Site ID tersebut.
+# 3. Tempel Site ID itu ke turbo_site_id di bawah.
 # 4. Isi "Admin interface URL" di Turbo dengan:
 #    https://sdnapkii2.netlify.app/admin/
 #    (atau domain resmi sekolah jika sudah dipakai).
@@ -140,3 +141,40 @@ collections:
                 options: [thumb--1, thumb--2, thumb--3, thumb--4, thumb--5, thumb--6]
                 default: thumb--1
               - { label: Tampilkan lebar, name: wide, widget: boolean, default: false, hint: "Cocok untuk satu momen utama di baris pertama." }
+  - name: profil
+    label: Kepala Sekolah & Guru
+    label_singular: Data Guru
+    description: Nama kepala sekolah, guru, dan tenaga kependidikan.
+    files:
+      - name: guru
+        label: Kepala sekolah & daftar guru
+        file: content/guru.json
+        fields:
+          - label: Kepala sekolah
+            name: kepalaSekolah
+            widget: object
+            fields:
+              - { label: Nama lengkap dan gelar, name: nama, widget: string, hint: "Contoh: Hj. Nurhidayah, S.Pd." }
+              - { label: Jabatan, name: jabatan, widget: string, default: Kepala Sekolah }
+              - { label: Jabatan panjang (beranda), name: jabatanPanjang, widget: string, required: false, hint: "Contoh: Kepala SD Negeri Anjir Pasar Kota II.2" }
+              - { label: Label kecil, name: tag, widget: string, required: false, default: Pimpinan, hint: "Contoh: Pimpinan." }
+              - { label: Inisial avatar, name: inisial, widget: string, required: false, hint: "1–3 huruf. Jika kosong, dibuat otomatis dari nama." }
+          - label: Daftar guru dan tenaga kependidikan
+            name: guru
+            widget: list
+            summary: "{{fields.nama}} — {{fields.jabatan}}"
+            hint: "Urutan di sini sama dengan urutan kartu di halaman Profil."
+            fields:
+              - { label: Nama lengkap dan gelar, name: nama, widget: string }
+              - { label: Jabatan, name: jabatan, widget: string, hint: "Contoh: Guru Kelas I, Guru PJOK." }
+              - label: Label kecil
+                name: tag
+                widget: select
+                options:
+                  - Pimpinan
+                  - Wali kelas
+                  - Guru mapel
+                  - Tenaga kependidikan
+                default: Wali kelas
+              - { label: Inisial avatar, name: inisial, widget: string, required: false, hint: "1–3 huruf. Jika kosong, dibuat otomatis dari nama." }
+
