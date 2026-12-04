@@ -508,10 +508,14 @@
     document.querySelectorAll("[data-kontak-alamat-singkat]").forEach((node) => {
       if (data.alamatSingkat || data.alamat) node.textContent = data.alamatSingkat || data.alamat;
     });
+    // Bila sekolah tidak punya nomor telepon tetap (diisi "-"), tampilkan
+    // nomor WhatsApp agar tautan telepon di header/footer tidak kosong.
+    const teleponTampil =
+      data.telepon && String(data.telepon).trim() !== "-" ? data.telepon : data.whatsapp;
     document.querySelectorAll("[data-kontak-telepon]").forEach((node) => {
-      if (!data.telepon) return;
-      node.textContent = data.telepon;
-      if (node.tagName === "A") node.setAttribute("href", phoneHref(data.telepon));
+      if (!teleponTampil) return;
+      node.textContent = teleponTampil;
+      if (node.tagName === "A") node.setAttribute("href", phoneHref(teleponTampil));
     });
     document.querySelectorAll("[data-kontak-whatsapp]").forEach((node) => {
       if (!data.whatsapp) return;
