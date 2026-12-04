@@ -36,7 +36,8 @@
   ];
   const SAFE_ICONS = new Set([
     "calendar", "clock", "users", "book", "music", "award",
-    "check", "pin", "phone", "mail", "arrow",
+    "check", "pin", "phone", "mail", "arrow", "sparkles", "heart",
+    "shield", "globe", "sun", "camera", "star", "target", "leaf", "graduation",
   ]);
 
   const el = (tag, className, text) => {
@@ -92,6 +93,87 @@
 
   const themeOf = (value) => (/^thumb--[1-6]$/.test(value || "") ? value : "thumb--1");
   const labelOf = (value) => CATEGORY_LABELS[value] || "Kegiatan";
+
+  /* ---------- Pembantu umum untuk halaman Beranda/Profil/PPDB ---------- */
+  function setText(selector, value) {
+    if (value === undefined || value === null || value === "") return;
+    document.querySelectorAll(selector).forEach((node) => {
+      node.textContent = value;
+    });
+  }
+
+  // Mengubah *teks* menjadi <span class="accent">teks</span>.
+  function richText(node, value) {
+    if (!node || !value) return;
+    node.replaceChildren();
+    String(value).split(/\*(.+?)\*/g).forEach((part, index) => {
+      if (!part) return;
+      if (index % 2 === 1) node.appendChild(el("span", "accent", part));
+      else node.appendChild(document.createTextNode(part));
+    });
+  }
+
+  function renderParagraphs(selector, list, leadFirst) {
+    const wrap = document.querySelector(selector);
+    if (!wrap || !Array.isArray(list)) return;
+    const frag = document.createDocumentFragment();
+    list
+      .map((item) => (typeof item === "string" ? item : (item && (item.teks || item.paragraf)) || ""))
+      .map((text) => String(text || "").trim())
+      .filter(Boolean)
+      .forEach((text, index) => {
+        const p = el("p", leadFirst && index === 0 ? "lead" : null, text);
+        p.style.marginTop = index === 0 ? "14px" : "12px";
+        frag.appendChild(p);
+      });
+    wrap.replaceChildren(frag);
+  }
+
+  function renderActions(selector, buttons, classes, withArrow) {
+    const wrap = document.querySelector(selector);
+    if (!wrap || !Array.isArray(buttons)) return;
+    const frag = document.createDocumentFragment();
+    buttons.forEach((item, index) => {
+      if (!item || !item.teks) return;
+      const link = el("a", classes[index] || classes[0], item.teks);
+      link.href = item.tautan || "#";
+      if (withArrow && index === 0) {
+        const svg = svgIcon("arrow");
+        svg.classList.add("icon--sm");
+        link.appendChild(document.createTextNode(" "));
+        link.appendChild(svg);
+      }
+      frag.appendChild(link);
+    });
+    wrap.replaceChildren(frag);
+  }
+
+  function iconSpan(className, name) {
+    const span = el("span", className);
+    span.appendChild(svgIcon(name));
+    return span;
+  }
+
+  function featureCard(item, index) {
+    if (!item) return null;
+    const card = el("article", "feature reveal is-visible");
+    if (index) card.dataset.delay = String(index);
+    card.appendChild(iconSpan("feature__icon", item.ikon));
+    card.appendChild(el("h3", null, item.judul || ""));
+    card.appendChild(el("p", null, item.deskripsi || ""));
+    return card;
+  }
+
+  function renderFeatureList(selector, items) {
+    const grid = document.querySelector(selector);
+    if (!grid || !Array.isArray(items)) return;
+    const frag = document.createDocumentFragment();
+    items.forEach((item, index) => {
+      const card = featureCard(item, index);
+      if (card) frag.appendChild(card);
+    });
+    grid.replaceChildren(frag);
+  }
 
   const dateParts = (iso) => {
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
@@ -467,6 +549,360 @@
     }
   }
 
+  /* ---------- Beranda ---------- */
+  function renderBeranda(data) {
+    if (!data) return;
+
+    const ticker = document.querySelector("[data-home-ticker]");
+    if (ticker && Array.isArray(data.ticker) && data.ticker.length) {
+      const lines = data.ticker.map((item) => item && item.teks).filter(Boolean);
+      const frag = document.createDocumentFragment();
+      lines.concat(lines).forEach((text) => frag.appendChild(el("span", null, text)));
+      ticker.replaceChildren(frag);
+    }
+
+    const hero = data.hero || {};
+    setText("[data-home-hero-eyebrow]", hero.eyebrow);
+    richText(document.querySelector("[data-home-hero-title]"), hero.judul);
+    setText("[data-home-hero-desc]", hero.deskripsi);
+    renderActions(
+      "[data-home-hero-actions]",
+      [hero.tombolUtama, hero.tombolKedua],
+      ["btn btn--primary", "btn btn--ghost"],
+      true
+    );
+
+    const meta = document.querySelector("[data-home-hero-meta]");
+    if (meta && Array.isArray(hero.meta)) {
+      const frag = document.createDocumentFragment();
+      hero.meta.forEach((item) => {
+        if (!item) return;
+        const wrap = el("div", "hero__meta-item");
+        const icon = iconSpan("hero__meta-icon", item.ikon);
+        const svg = icon.querySelector("svg");
+        if (svg) svg.classList.add("icon--sm");
+        const text = el("span");
+        text.appendChild(el("strong", null, item.judul || ""));
+        text.appendChild(el("small", null, item.sub || ""));
+        wrap.append(icon, text);
+        frag.appendChild(wrap);
+      });
+      meta.replaceChildren(frag);
+    }
+
+    [
+      ["data-home-float-kiri", hero.floatKiri],
+      ["data-home-float-kanan", hero.floatKanan],
+    ].forEach(([prefix, item]) => {
+      if (!item) return;
+      setText(prefix + "-judul", item.judul);
+      setText(prefix + "-sub", item.sub);
+      const use = document.querySelector("[" + prefix + "-ikon] svg use");
+      if (use) use.setAttribute("href", "#i-" + (SAFE_ICONS.has(item.ikon) ? item.ikon : "calendar"));
+    });
+
+    const strip = document.querySelector("[data-home-strip]");
+    if (strip && Array.isArray(hero.strip)) {
+      const frag = document.createDocumentFragment();
+      hero.strip.forEach((item) => {
+        if (!item || !item.teks) return;
+        const row = el("div", "strip__item");
+        const svg = svgIcon("check");
+        svg.classList.add("icon--sm");
+        row.append(svg, document.createTextNode(" " + item.teks));
+        frag.appendChild(row);
+      });
+      strip.replaceChildren(frag);
+    }
+
+    const unggul = data.keunggulan || {};
+    setText("[data-home-keunggulan-eyebrow]", unggul.eyebrow);
+    setText("[data-home-keunggulan-judul]", unggul.judul);
+    setText("[data-home-keunggulan-desc]", unggul.deskripsi);
+    renderFeatureList("[data-home-keunggulan-list]", unggul.items);
+
+    const sambutan = data.sambutan || {};
+    setText("[data-home-sambutan-eyebrow]", sambutan.eyebrow);
+    setText("[data-home-sambutan-judul]", sambutan.judul);
+    renderParagraphs("[data-home-sambutan-paragraf]", sambutan.paragraf, true);
+    setText("[data-home-sambutan-kutipan]", sambutan.kutipan);
+    if (sambutan.badge) {
+      setText("[data-home-badge-nilai]", sambutan.badge.nilai);
+      setText("[data-home-badge-label]", sambutan.badge.label);
+    }
+
+    const stats = document.querySelector("[data-home-stats]");
+    if (stats && Array.isArray(data.statistik)) {
+      const frag = document.createDocumentFragment();
+      data.statistik.forEach((item) => {
+        if (!item) return;
+        const value = Number(item.nilai) || 0;
+        const stat = el("div", "stat");
+        const num = el("div", "stat__num");
+        const span = el("span", null, value.toLocaleString("id-ID"));
+        span.dataset.count = String(value);
+        num.appendChild(span);
+        if (item.sufiks) num.appendChild(el("sup", null, item.sufiks));
+        stat.appendChild(num);
+        stat.appendChild(el("div", "stat__label", item.label || ""));
+        frag.appendChild(stat);
+      });
+      stats.replaceChildren(frag);
+    }
+
+    const program = data.program || {};
+    setText("[data-home-program-eyebrow]", program.eyebrow);
+    setText("[data-home-program-judul]", program.judul);
+    setText("[data-home-program-desc]", program.deskripsi);
+    const programGrid = document.querySelector("[data-home-program-list]");
+    if (programGrid && Array.isArray(program.items)) {
+      const frag = document.createDocumentFragment();
+      program.items.forEach((item, index) => {
+        if (!item) return;
+        const link = el("a", "program reveal is-visible");
+        link.href = item.tautan || "kegiatan.html";
+        if (index) link.dataset.delay = String(index);
+        link.appendChild(iconSpan("program__icon", item.ikon));
+        link.appendChild(el("h3", null, item.judul || ""));
+        link.appendChild(el("p", null, item.deskripsi || ""));
+        frag.appendChild(link);
+      });
+      programGrid.replaceChildren(frag);
+    }
+
+    const cta = data.cta || {};
+    setText("[data-home-cta-eyebrow]", cta.eyebrow);
+    setText("[data-home-cta-judul]", cta.judul);
+    setText("[data-home-cta-desc]", cta.deskripsi);
+    renderActions(
+      "[data-home-cta-actions]",
+      [cta.tombolUtama, cta.tombolKedua],
+      ["btn btn--amber", "btn btn--light"],
+      true
+    );
+  }
+
+  /* ---------- Profil sekolah ---------- */
+  function renderFacilityList(selector, items) {
+    const grid = document.querySelector(selector);
+    if (!grid || !Array.isArray(items)) return;
+    const frag = document.createDocumentFragment();
+    items.forEach((item, index) => {
+      if (!item) return;
+      const card = el("div", "facility reveal is-visible");
+      if (index % 2) card.dataset.delay = "1";
+      card.appendChild(iconSpan("facility__icon", item.ikon));
+      const body = el("div");
+      body.appendChild(el("h3", null, item.judul || ""));
+      body.appendChild(el("p", null, item.deskripsi || ""));
+      card.appendChild(body);
+      frag.appendChild(card);
+    });
+    grid.replaceChildren(frag);
+  }
+
+  function renderProfilPage(data) {
+    if (!data) return;
+
+    const hero = data.hero || {};
+    setText("[data-profil-hero-eyebrow]", hero.eyebrow);
+    setText("[data-profil-hero-judul]", hero.judul);
+    setText("[data-profil-hero-desc]", hero.deskripsi);
+
+    const sekilas = data.sekilas || {};
+    setText("[data-profil-sekilas-eyebrow]", sekilas.eyebrow);
+    setText("[data-profil-sekilas-judul]", sekilas.judul);
+    renderParagraphs("[data-profil-sekilas-paragraf]", sekilas.paragraf, false);
+    const facts = document.querySelector("[data-profil-fakta]");
+    if (facts && Array.isArray(sekilas.fakta)) {
+      const frag = document.createDocumentFragment();
+      sekilas.fakta.forEach((item) => {
+        if (!item) return;
+        const fact = el("div", "fact");
+        fact.appendChild(el("span", null, item.label || ""));
+        fact.appendChild(el("strong", null, item.nilai || ""));
+        frag.appendChild(fact);
+      });
+      facts.replaceChildren(frag);
+    }
+
+    const sejarah = data.sejarah || {};
+    setText("[data-profil-sejarah-eyebrow]", sejarah.eyebrow);
+    setText("[data-profil-sejarah-judul]", sejarah.judul);
+    setText("[data-profil-sejarah-desc]", sejarah.deskripsi);
+    setText("[data-profil-sejarah-kutipan]", sejarah.kutipan);
+    const timeline = document.querySelector("[data-profil-timeline]");
+    if (timeline && Array.isArray(sejarah.timeline)) {
+      const frag = document.createDocumentFragment();
+      sejarah.timeline.forEach((item) => {
+        if (!item) return;
+        const row = el("div", "timeline__item");
+        row.appendChild(el("span", "timeline__year", item.tahun || ""));
+        row.appendChild(el("h3", null, item.judul || ""));
+        row.appendChild(el("p", null, item.deskripsi || ""));
+        frag.appendChild(row);
+      });
+      timeline.replaceChildren(frag);
+    }
+
+    const visiMisi = data.visiMisi || {};
+    setText("[data-profil-visi-eyebrow]", visiMisi.eyebrow);
+    setText("[data-profil-visi-judul]", visiMisi.judul);
+    setText("[data-profil-visi-desc]", visiMisi.deskripsi);
+    setText("[data-profil-visi]", visiMisi.visi);
+    setText("[data-profil-visi-tambahan]", visiMisi.visiTambahan);
+    const misi = document.querySelector("[data-profil-misi]");
+    if (misi && Array.isArray(visiMisi.misi)) {
+      const frag = document.createDocumentFragment();
+      visiMisi.misi.forEach((item, index) => {
+        if (!item || !item.teks) return;
+        const li = el("li");
+        li.appendChild(el("span", "num", String(index + 1)));
+        li.appendChild(document.createTextNode(" " + item.teks));
+        frag.appendChild(li);
+      });
+      misi.replaceChildren(frag);
+    }
+
+    const struktur = data.struktur || {};
+    setText("[data-profil-struktur-catatan]", struktur.catatan);
+    const boxes = document.querySelector("[data-profil-struktur-boxes]");
+    if (boxes && Array.isArray(struktur.boxes)) {
+      const frag = document.createDocumentFragment();
+      struktur.boxes.forEach((item) => {
+        if (!item) return;
+        const box = el("div", "org__box" + (item.alt ? " org__box--alt" : ""));
+        box.appendChild(document.createTextNode(item.judul || ""));
+        box.appendChild(el("small", null, item.sub || ""));
+        frag.appendChild(box);
+      });
+      boxes.replaceChildren(frag);
+    }
+
+    const fasilitas = data.fasilitas || {};
+    setText("[data-profil-fasilitas-eyebrow]", fasilitas.eyebrow);
+    setText("[data-profil-fasilitas-judul]", fasilitas.judul);
+    setText("[data-profil-fasilitas-desc]", fasilitas.deskripsi);
+    renderFacilityList("[data-profil-fasilitas-list]", fasilitas.items);
+
+    const prestasi = data.prestasi || {};
+    setText("[data-profil-prestasi-eyebrow]", prestasi.eyebrow);
+    setText("[data-profil-prestasi-judul]", prestasi.judul);
+    setText("[data-profil-prestasi-desc]", prestasi.deskripsi);
+    renderFeatureList("[data-profil-prestasi-list]", prestasi.items);
+
+    const cta = data.cta || {};
+    setText("[data-profil-cta-eyebrow]", cta.eyebrow);
+    setText("[data-profil-cta-judul]", cta.judul);
+    setText("[data-profil-cta-desc]", cta.deskripsi);
+    renderActions(
+      "[data-profil-cta-actions]",
+      [cta.tombolUtama, cta.tombolKedua],
+      ["btn btn--amber", "btn btn--light"],
+      true
+    );
+  }
+
+  /* ---------- PPDB ---------- */
+  function renderPpdb(data) {
+    if (!data) return;
+
+    const hero = data.hero || {};
+    setText("[data-ppdb-hero-eyebrow]", hero.eyebrow);
+    setText("[data-ppdb-hero-judul]", hero.judul);
+    setText("[data-ppdb-hero-desc]", hero.deskripsi);
+
+    const info = document.querySelector("[data-ppdb-info]");
+    if (info && Array.isArray(data.info)) {
+      const frag = document.createDocumentFragment();
+      data.info.forEach((item, index) => {
+        const card = featureCard(item, index);
+        if (card) frag.appendChild(card);
+      });
+      info.replaceChildren(frag);
+    }
+
+    const alur = data.alur || {};
+    setText("[data-ppdb-alur-eyebrow]", alur.eyebrow);
+    setText("[data-ppdb-alur-judul]", alur.judul);
+    setText("[data-ppdb-alur-desc]", alur.deskripsi);
+    const steps = document.querySelector("[data-ppdb-alur]");
+    if (steps && Array.isArray(alur.langkah)) {
+      const frag = document.createDocumentFragment();
+      alur.langkah.forEach((item, index) => {
+        if (!item) return;
+        const step = el("div", "step reveal is-visible");
+        if (index) step.dataset.delay = String(index);
+        step.appendChild(el("h3", null, item.judul || ""));
+        step.appendChild(el("p", null, item.deskripsi || ""));
+        frag.appendChild(step);
+      });
+      steps.replaceChildren(frag);
+    }
+
+    const syarat = data.syarat || {};
+    setText("[data-ppdb-syarat-judul]", syarat.judul);
+    setText("[data-ppdb-syarat-desc]", syarat.deskripsi);
+    setText("[data-ppdb-syarat-catatan]", syarat.catatan);
+    const syaratList = document.querySelector("[data-ppdb-syarat-list]");
+    if (syaratList && Array.isArray(syarat.items)) {
+      const frag = document.createDocumentFragment();
+      syarat.items.forEach((item) => {
+        if (!item || !item.teks) return;
+        const li = el("li");
+        li.appendChild(svgIcon("check"));
+        li.appendChild(el("span", null, item.teks));
+        frag.appendChild(li);
+      });
+      syaratList.replaceChildren(frag);
+    }
+
+    const jadwal = data.jadwal || {};
+    setText("[data-ppdb-jadwal-judul]", jadwal.judul);
+    setText("[data-ppdb-jadwal-catatan]", jadwal.catatan);
+    const rows = document.querySelector("[data-ppdb-jadwal-list]");
+    if (rows && Array.isArray(jadwal.items)) {
+      const frag = document.createDocumentFragment();
+      jadwal.items.forEach((item) => {
+        if (!item) return;
+        const tr = el("tr");
+        tr.appendChild(el("td", null, item.tahapan || ""));
+        tr.appendChild(el("td", null, item.tanggal || ""));
+        frag.appendChild(tr);
+      });
+      rows.replaceChildren(frag);
+    }
+
+    const formulir = data.formulir || {};
+    setText("[data-ppdb-form-eyebrow]", formulir.eyebrow);
+    setText("[data-ppdb-form-judul]", formulir.judul);
+    setText("[data-ppdb-form-desc]", formulir.deskripsi);
+
+    const faq = document.querySelector("[data-ppdb-faq]");
+    if (faq && Array.isArray(data.faq)) {
+      const frag = document.createDocumentFragment();
+      data.faq.forEach((item) => {
+        if (!item) return;
+        const details = el("details");
+        details.appendChild(el("summary", null, item.tanya || ""));
+        details.appendChild(el("p", null, item.jawab || ""));
+        frag.appendChild(details);
+      });
+      faq.replaceChildren(frag);
+    }
+
+    const cta = data.cta || {};
+    setText("[data-ppdb-cta-eyebrow]", cta.eyebrow);
+    setText("[data-ppdb-cta-judul]", cta.judul);
+    setText("[data-ppdb-cta-desc]", cta.deskripsi);
+    renderActions(
+      "[data-ppdb-cta-actions]",
+      [cta.tombolUtama, cta.tombolKedua],
+      ["btn btn--amber", "btn btn--light"],
+      true
+    );
+  }
+
   /* ---------- Pemuat ---------- */
   const fetchJson = (url, options) =>
     fetch(url, options).then((response) => {
@@ -498,13 +934,23 @@
       tasks.push(Promise.all([
         load("berita"),
         load("guru").catch(() => null),
-      ]).then(([berita, guru]) => {
+        load("beranda").catch(() => null),
+      ]).then(([berita, guru, beranda]) => {
         if (Array.isArray(berita.items)) renderHomeNews(berita.items);
         if (guru) renderKepalaSekolah(guru.kepalaSekolah);
+        if (beranda) renderBeranda(beranda);
       }));
     } else if (page === "profil") {
-      tasks.push(load("guru").then((data) => {
-        renderGuru(data.kepalaSekolah, data.guru);
+      tasks.push(Promise.all([
+        load("guru"),
+        load("profil").catch(() => null),
+      ]).then(([guru, profil]) => {
+        renderGuru(guru.kepalaSekolah, guru.guru);
+        if (profil) renderProfilPage(profil);
+      }));
+    } else if (page === "ppdb") {
+      tasks.push(load("ppdb").then((data) => {
+        if (data) renderPpdb(data);
       }));
     } else if (page === "kegiatan") {
       tasks.push(load("kegiatan").then((data) => {
