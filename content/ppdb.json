@@ -1,0 +1,104 @@
+{
+  "hero": {
+    "eyebrow": "Tahun ajaran 2026/2027",
+    "judul": "Penerimaan peserta didik baru",
+    "deskripsi": "Daftarkan buah hati Anda menjadi bagian dari keluarga besar SD Negeri Anjir Pasar Kota II.2. Proses mudah, lingkungan ramah anak, dan pembelajaran yang menyenangkan."
+  },
+  "info": [
+    {
+      "ikon": "calendar",
+      "judul": "Gelombang I dibuka",
+      "deskripsi": "1–31 Mei 2026. Pendaftaran dapat dilakukan langsung di sekolah pada jam layanan."
+    },
+    {
+      "ikon": "users",
+      "judul": "Kuota 56 siswa",
+      "deskripsi": "Dua rombongan belajar untuk kelas I. Seleksi dilakukan sesuai ketentuan dan daya tampung."
+    },
+    {
+      "ikon": "heart",
+      "judul": "Tanpa biaya pendaftaran",
+      "deskripsi": "Sebagai sekolah negeri, tidak ada pungutan biaya pendaftaran maupun uang pangkal."
+    }
+  ],
+  "alur": {
+    "eyebrow": "Alur pendaftaran",
+    "judul": "Empat langkah mudah",
+    "deskripsi": "Ikuti alur berikut agar proses pendaftaran berjalan lancar.",
+    "langkah": [
+      {
+        "judul": "Siapkan dokumen",
+        "deskripsi": "Lengkapi akta kelahiran, kartu keluarga, KTP orang tua, dan pas foto."
+      },
+      {
+        "judul": "Daftar di sekolah",
+        "deskripsi": "Datang ke sekolah atau isi formulir daring, lalu serahkan berkas ke panitia."
+      },
+      {
+        "judul": "Verifikasi data",
+        "deskripsi": "Panitia memeriksa kelengkapan dan keabsahan dokumen yang diserahkan."
+      },
+      {
+        "judul": "Pengumuman & daftar ulang",
+        "deskripsi": "Hasil seleksi diumumkan di sekolah dan website, dilanjutkan daftar ulang."
+      }
+    ]
+  },
+  "syarat": {
+    "judul": "Syarat pendaftaran",
+    "deskripsi": "Calon peserta didik baru diharapkan memenuhi ketentuan berikut:",
+    "items": [
+      { "teks": "Usia minimal 6 tahun pada 1 Juli 2026 (prioritas 7 tahun)." },
+      { "teks": "Fotokopi akta kelahiran atau surat keterangan lahir." },
+      { "teks": "Fotokopi kartu keluarga dan KTP orang tua/wali." },
+      { "teks": "Pas foto ukuran 3x4 sebanyak 2 lembar." },
+      { "teks": "Sehat jasmani dan siap mengikuti kegiatan sekolah." }
+    ],
+    "catatan": "Berkas asli ditunjukkan saat verifikasi. Persyaratan dapat menyesuaikan kebijakan dinas pendidikan setempat."
+  },
+  "jadwal": {
+    "judul": "Jadwal PPDB",
+    "items": [
+      { "tahapan": "Pendaftaran Gelombang I", "tanggal": "1–31 Mei 2026" },
+      { "tahapan": "Verifikasi berkas", "tanggal": "1–7 Juni 2026" },
+      { "tahapan": "Pengumuman hasil", "tanggal": "10 Juni 2026" },
+      { "tahapan": "Daftar ulang", "tanggal": "11–20 Juni 2026" },
+      { "tahapan": "Awal tahun ajaran", "tanggal": "13 Juli 2026" }
+    ],
+    "catatan": "Pastikan nomor telepon yang didaftarkan aktif agar panitia dapat menghubungi Anda."
+  },
+  "formulir": {
+    "eyebrow": "Formulir pendaftaran",
+    "judul": "Daftar sekarang",
+    "deskripsi": "Isi data berikut dengan benar. Formulir ini merupakan simulasi pendaftaran daring; untuk pendaftaran resmi, tetap diperlukan verifikasi berkas di sekolah."
+  },
+  "faq": [
+    {
+      "tanya": "Apakah ada biaya pendaftaran?",
+      "jawab": "Tidak. Sebagai sekolah negeri, SD Negeri Anjir Pasar Kota II.2 tidak memungut biaya pendaftaran maupun uang pangkal. Orang tua hanya perlu menyiapkan perlengkapan belajar siswa."
+    },
+    {
+      "tanya": "Berapa usia minimal calon siswa?",
+      "jawab": "Usia minimal 6 tahun pada 1 Juli 2026. Anak yang berusia 7 tahun akan diprioritaskan sesuai ketentuan penerimaan peserta didik baru."
+    },
+    {
+      "tanya": "Apakah boleh mendaftar tanpa pernah masuk TK?",
+      "jawab": "Boleh. Tidak ada kewajiban memiliki ijazah TK untuk mendaftar ke sekolah dasar negeri. Yang terpenting adalah usia dan kelengkapan dokumen."
+    },
+    {
+      "tanya": "Bagaimana jika dokumen belum lengkap?",
+      "jawab": "Pendaftaran tetap dapat dilakukan dengan menyertakan dokumen yang ada. Panitia akan memberikan tenggat waktu untuk melengkapi kekurangan berkas sebelum daftar ulang."
+    },
+    {
+      "tanya": "Apakah tersedia layanan antar-jemput?",
+      "jawab": "Sekolah belum menyediakan layanan antar-jemput. Orang tua diharapkan mengantar dan menjemput siswa sesuai jam belajar, atau bekerja sama dengan warga sekitar."
+    }
+  ],
+  "cta": {
+    "eyebrow": "Masih ada pertanyaan?",
+    "judul": "Kami siap membantu Anda",
+    "deskripsi": "Hubungi panitia PPDB atau datang langsung ke sekolah pada jam layanan untuk informasi lebih lanjut.",
+    "tombolUtama": { "teks": "Hubungi Panitia", "tautan": "kontak.html" },
+    "tombolKedua": { "teks": "Profil Sekolah", "tautan": "profil.html" }
+  }
+}
