@@ -1,27 +1,67 @@
 {
   "ticker": [
-    { "teks": "PPDB tahun ajaran 2026/2027 gelombang I dibuka 1–31 Mei 2026." },
-    { "teks": "Selamat! Tim Pramuka meraih juara II tingkat kecamatan." },
-    { "teks": "Jadwal Asesmen Sumatif Akhir Semester: 8–13 Juni 2026." }
+    {
+      "teks": "PPDB tahun ajaran 2026/2027 gelombang I dibuka 1–31 Mei 2026."
+    },
+    {
+      "teks": "Selamat! Tim Pramuka meraih juara II tingkat kecamatan."
+    },
+    {
+      "teks": "Jadwal Asesmen Sumatif Akhir Semester: 8–13 Juni 2026."
+    }
   ],
   "hero": {
+    "meta": [
+      {
+        "ikon": "award",
+        "judul": "Terakreditasi B",
+        "sub": "BAN-S/M"
+      },
+      {
+        "ikon": "book",
+        "judul": "Kurikulum Merdeka",
+        "sub": "Pembelajaran bermakna"
+      },
+      {
+        "ikon": "shield",
+        "judul": "Sekolah Ramah Anak",
+        "sub": "Aman & nyaman"
+      }
+    ],
+    "floatKanan": {
+      "ikon": "users",
+      "judul": "35 siswa aktif",
+      "sub": "6 rombongan belajar"
+    },
+    "tombolKedua": {
+      "teks": "Informasi PPDB",
+      "tautan": "ppdb.html"
+    },
+    "tombolUtama": {
+      "teks": "Kenali Sekolah Kami",
+      "tautan": "profil.html"
+    },
     "eyebrow": "Sekolah Dasar Negeri · Barito Kuala",
     "judul": "Tumbuh cerdas, *berakhlak mulia*, siap berkarya.",
+    "floatKiri": {
+      "ikon": "calendar",
+      "judul": "PPDB 2026/2027",
+      "sub": "Gelombang I dibuka"
+    },
     "deskripsi": "SD Negeri Anjir Pasar Kota II.2 adalah rumah belajar yang hangat dan menyenangkan. Kami mendampingi setiap anak tumbuh percaya diri, cinta belajar, dan berbudi pekerti luhur.",
-    "tombolUtama": { "teks": "Kenali Sekolah Kami", "tautan": "profil.html" },
-    "tombolKedua": { "teks": "Informasi PPDB", "tautan": "ppdb.html" },
-    "meta": [
-      { "ikon": "award", "judul": "Terakreditasi B", "sub": "BAN-S/M" },
-      { "ikon": "book", "judul": "Kurikulum Merdeka", "sub": "Pembelajaran bermakna" },
-      { "ikon": "shield", "judul": "Sekolah Ramah Anak", "sub": "Aman & nyaman" }
-    ],
-    "floatKiri": { "ikon": "calendar", "judul": "PPDB 2026/2027", "sub": "Gelombang I dibuka" },
-    "floatKanan": { "ikon": "users", "judul": "318 siswa aktif", "sub": "12 rombongan belajar" },
     "strip": [
-      { "teks": "Pembelajaran aktif & menyenangkan" },
-      { "teks": "Guru berpengalaman & bersertifikat" },
-      { "teks": "Ekstrakurikuler beragam" },
-      { "teks": "Lingkungan hijau & aman" }
+      {
+        "teks": "Pembelajaran aktif & menyenangkan"
+      },
+      {
+        "teks": "Guru berpengalaman & bersertifikat"
+      },
+      {
+        "teks": "Ekstrakurikuler beragam"
+      },
+      {
+        "teks": "Lingkungan hijau & aman"
+      }
     ]
   },
   "keunggulan": {
@@ -55,17 +95,40 @@
     "eyebrow": "Sambutan kepala sekolah",
     "judul": "Belajar dengan hati, bertumbuh bersama",
     "paragraf": [
-      { "teks": "Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri Anjir Pasar Kota II.2." },
-      { "teks": "Kami meyakini bahwa pendidikan terbaik lahir dari kerja sama antara sekolah, keluarga, dan masyarakat. Di sekolah ini, anak-anak tidak hanya belajar membaca dan berhitung, tetapi juga belajar menjadi pribadi yang jujur, peduli, dan percaya diri." }
+      {
+        "teks": "Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri Anjir Pasar Kota II.2."
+      },
+      {
+        "teks": "Kami meyakini bahwa pendidikan terbaik lahir dari kerja sama antara sekolah, keluarga, dan masyarakat. Di sekolah ini, anak-anak tidak hanya belajar membaca dan berhitung, tetapi juga belajar menjadi pribadi yang jujur, peduli, dan percaya diri."
+      }
     ],
     "kutipan": "Pendidikan bukan sekadar mengisi wadah, melainkan menyalakan nyala rasa ingin tahu pada setiap anak.",
-    "badge": { "nilai": "40+", "label": "Tahun mengabdi" }
+    "badge": {
+      "nilai": "40+",
+      "label": "Tahun mengabdi"
+    }
   },
   "statistik": [
-    { "nilai": 318, "sufiks": "+", "label": "Siswa aktif" },
-    { "nilai": 22, "sufiks": "", "label": "Guru & tenaga kependidikan" },
-    { "nilai": 12, "sufiks": "", "label": "Rombongan belajar" },
-    { "nilai": 45, "sufiks": "+", "label": "Prestasi diraih" }
+    {
+      "nilai": 35,
+      "sufiks": "",
+      "label": "Siswa aktif"
+    },
+    {
+      "nilai": 12,
+      "sufiks": "",
+      "label": "Guru & tenaga kependidikan"
+    },
+    {
+      "nilai": 6,
+      "sufiks": "",
+      "label": "Rombongan belajar"
+    },
+    {
+      "nilai": 45,
+      "sufiks": "+",
+      "label": "Prestasi diraih"
+    }
   ],
   "program": {
     "eyebrow": "Program sekolah",
@@ -102,7 +165,13 @@
     "eyebrow": "Penerimaan peserta didik baru",
     "judul": "Bergabunglah dengan keluarga besar kami",
     "deskripsi": "Pendaftaran murid baru tahun ajaran 2026/2027 telah dibuka. Kuota terbatas — pastikan buah hati Anda mendapatkan tempat.",
-    "tombolUtama": { "teks": "Daftar Sekarang", "tautan": "ppdb.html" },
-    "tombolKedua": { "teks": "Hubungi Panitia", "tautan": "kontak.html" }
+    "tombolUtama": {
+      "teks": "Daftar Sekarang",
+      "tautan": "ppdb.html"
+    },
+    "tombolKedua": {
+      "teks": "Hubungi Panitia",
+      "tautan": "kontak.html"
+    }
   }
 }
