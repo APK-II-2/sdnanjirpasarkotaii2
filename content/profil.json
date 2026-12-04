@@ -8,16 +8,38 @@
     "eyebrow": "Sekilas sekolah",
     "judul": "Rumah belajar bagi generasi Anjir Pasar",
     "paragraf": [
-      { "teks": "SD Negeri Anjir Pasar Kota II.2 berdiri di tengah masyarakat Desa Anjir Pasar Kota II, Kecamatan Anjir Pasar, Kabupaten Barito Kuala. Sejak puluhan tahun, sekolah ini menjadi tempat pertama anak-anak mengenal huruf, angka, dan nilai-nilai kehidupan." },
-      { "teks": "Kami menyelenggarakan pendidikan dasar enam tahun dengan semangat Kurikulum Merdeka: pembelajaran yang berpihak pada anak, kontekstual dengan lingkungan sekitar, dan menumbuhkan profil Pelajar Pancasila." }
+      {
+        "teks": "SD Negeri Anjir Pasar Kota II.2 berdiri di tengah masyarakat Desa Anjir Pasar Kota II, Kecamatan Anjir Pasar, Kabupaten Barito Kuala. Sejak puluhan tahun, sekolah ini menjadi tempat pertama anak-anak mengenal huruf, angka, dan nilai-nilai kehidupan."
+      },
+      {
+        "teks": "Kami menyelenggarakan pendidikan dasar enam tahun dengan semangat Kurikulum Merdeka: pembelajaran yang berpihak pada anak, kontekstual dengan lingkungan sekitar, dan menumbuhkan profil Pelajar Pancasila."
+      }
     ],
     "fakta": [
-      { "label": "Nama sekolah", "nilai": "SD Negeri Anjir Pasar Kota II.2" },
-      { "label": "Status", "nilai": "Negeri" },
-      { "label": "Akreditasi", "nilai": "B" },
-      { "label": "Kurikulum", "nilai": "Kurikulum Merdeka" },
-      { "label": "Jenjang", "nilai": "Sekolah Dasar (6 tahun)" },
-      { "label": "Waktu belajar", "nilai": "Pagi, Senin–Jumat" }
+      {
+        "label": "Nama sekolah",
+        "nilai": "SD Negeri Anjir Pasar Kota II.2"
+      },
+      {
+        "label": "Status",
+        "nilai": "Negeri"
+      },
+      {
+        "label": "Akreditasi",
+        "nilai": "B"
+      },
+      {
+        "label": "Kurikulum",
+        "nilai": "Kurikulum Merdeka"
+      },
+      {
+        "label": "Jenjang",
+        "nilai": "Sekolah Dasar (6 tahun)"
+      },
+      {
+        "label": "Waktu belajar",
+        "nilai": "Pagi, Senin–Sabtu"
+      }
     ]
   },
   "sejarah": {
@@ -60,19 +82,43 @@
     "visi": "Terwujudnya peserta didik yang beriman dan bertakwa, cerdas, terampil, mandiri, serta berkarakter Pancasila dan peduli lingkungan.",
     "visiTambahan": "Visi ini menjadi arah bersama seluruh warga sekolah dalam membentuk generasi yang siap menghadapi tantangan zaman tanpa meninggalkan nilai-nilai luhur.",
     "misi": [
-      { "teks": "Menanamkan nilai keimanan, ketakwaan, dan akhlak mulia melalui pembiasaan sehari-hari." },
-      { "teks": "Menyelenggarakan pembelajaran aktif, kreatif, dan menyenangkan yang berpihak pada anak." },
-      { "teks": "Mengembangkan literasi, numerasi, dan keterampilan berpikir kritis sesuai tuntutan abad ke-21." },
-      { "teks": "Menumbuhkan kemandirian, kepemimpinan, dan kepedulian sosial melalui kegiatan ekstrakurikuler." }
+      {
+        "teks": "Menanamkan nilai keimanan, ketakwaan, dan akhlak mulia melalui pembiasaan sehari-hari."
+      },
+      {
+        "teks": "Menyelenggarakan pembelajaran aktif, kreatif, dan menyenangkan yang berpihak pada anak."
+      },
+      {
+        "teks": "Mengembangkan literasi, numerasi, dan keterampilan berpikir kritis sesuai tuntutan abad ke-21."
+      },
+      {
+        "teks": "Menumbuhkan kemandirian, kepemimpinan, dan kepedulian sosial melalui kegiatan ekstrakurikuler."
+      }
     ]
   },
   "struktur": {
     "catatan": "Bagan bersifat garis besar dan dapat disesuaikan dengan struktur resmi sekolah.",
     "boxes": [
-      { "judul": "Komite Sekolah", "sub": "Pendamping program", "alt": false },
-      { "judul": "Bendahara & Operator", "sub": "Administrasi sekolah", "alt": true },
-      { "judul": "Guru Kelas I–VI", "sub": "Wali kelas", "alt": true },
-      { "judul": "Guru Mapel & Pembina", "sub": "PAI, PJOK, ekstrakurikuler", "alt": false }
+      {
+        "judul": "Komite Sekolah",
+        "sub": "Pendamping program",
+        "alt": false
+      },
+      {
+        "judul": "Bendahara & Operator",
+        "sub": "Administrasi sekolah",
+        "alt": true
+      },
+      {
+        "judul": "Guru Kelas I–VI",
+        "sub": "Wali kelas",
+        "alt": true
+      },
+      {
+        "judul": "Guru Mapel & Pembina",
+        "sub": "PAI, PJOK, ekstrakurikuler",
+        "alt": false
+      }
     ]
   },
   "fasilitas": {
@@ -108,7 +154,7 @@
       {
         "ikon": "camera",
         "judul": "Sarana digital",
-        "deskripsi": "Komputer dan proyektor untuk mendukung pembelajaran berbasis teknologi secara bijak."
+        "deskripsi": "Papan Interaktif Digital (PID), Laptop dan proyektor untuk mendukung pembelajaran berbasis teknologi secara bijak."
       }
     ]
   },
@@ -123,11 +169,6 @@
         "deskripsi": "Pengakuan mutu penyelenggaraan pendidikan dari Badan Akreditasi Nasional Sekolah/Madrasah."
       },
       {
-        "ikon": "award",
-        "judul": "Juara II Cerdas Cermat",
-        "deskripsi": "Tingkat kecamatan tahun 2026, diikuti oleh siswa kelas IV–VI yang dibimbing guru pembina."
-      },
-      {
         "ikon": "star",
         "judul": "Juara III Pramuka",
         "deskripsi": "Lomba ketangkasan pramuka penggalang tingkat kecamatan tahun 2025."
@@ -138,7 +179,13 @@
     "eyebrow": "Bergabung bersama kami",
     "judul": "Ingin mengenal sekolah kami lebih dekat?",
     "deskripsi": "Silakan datang langsung, hubungi kami, atau daftarkan buah hati Anda pada PPDB tahun ajaran 2026/2027.",
-    "tombolUtama": { "teks": "Info PPDB", "tautan": "ppdb.html" },
-    "tombolKedua": { "teks": "Hubungi Kami", "tautan": "kontak.html" }
+    "tombolUtama": {
+      "teks": "Info PPDB",
+      "tautan": "ppdb.html"
+    },
+    "tombolKedua": {
+      "teks": "Hubungi Kami",
+      "tautan": "kontak.html"
+    }
   }
 }
