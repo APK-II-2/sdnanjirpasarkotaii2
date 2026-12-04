@@ -194,4 +194,396 @@ collections:
           - { label: Jam layanan, name: jamLayanan, widget: text, hint: "Satu baris menjadi satu baris tampilan di halaman Kontak." }
           - { label: Jam singkat (footer), name: jamSingkat, widget: string, required: false, hint: "Contoh: Senin–Jumat, 07.00–14.00 WITA." }
           - { label: Lokasi peta, name: peta, widget: string, hint: "Nama tempat/alamat, atau tempel URL embed Google Maps." }
+  - name: beranda
+    label: Beranda
+    label_singular: Beranda
+    description: Isi halaman beranda (info berjalan, pembuka, keunggulan, sambutan, statistik, program, ajakan).
+    files:
+      - name: halaman
+        label: Halaman beranda
+        file: content/beranda.json
+        fields:
+          - label: Teks berjalan (info)
+            name: ticker
+            widget: list
+            required: false
+            summary: "{{fields.teks}}"
+            fields:
+              - { label: Teks, name: teks, widget: string }
+          - label: Bagian pembuka (hero)
+            name: hero
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - label: Judul
+                name: judul
+                widget: string
+                hint: "Bungkus kata dengan *asterisk* untuk warna aksen. Contoh: Tumbuh cerdas, *berakhlak mulia*."
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Tombol utama
+                name: tombolUtama
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string, hint: "Contoh: profil.html" }
+              - label: Tombol kedua
+                name: tombolKedua
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string, hint: "Contoh: ppdb.html" }
+              - label: Info kecil di bawah tombol
+                name: meta
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [award, book, shield, users, heart, calendar, star, target, globe, sun, camera, sparkles]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Keterangan, name: sub, widget: string }
+              - label: Kartu mengambang kiri
+                name: floatKiri
+                widget: object
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [calendar, users, award, book, star, heart, shield, sparkles]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Keterangan, name: sub, widget: string }
+              - label: Kartu mengambang kanan
+                name: floatKanan
+                widget: object
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [calendar, users, award, book, star, heart, shield, sparkles]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Keterangan, name: sub, widget: string }
+              - label: Daftar keunggulan singkat
+                name: strip
+                widget: list
+                summary: "{{fields.teks}}"
+                fields:
+                  - { label: Teks, name: teks, widget: string }
+          - label: Keunggulan
+            name: keunggulan
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Daftar keunggulan
+                name: items
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [sparkles, heart, music, shield, book, users, star, award, target, globe, sun, camera]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Sambutan kepala sekolah
+            name: sambutan
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - label: Paragraf sambutan
+                name: paragraf
+                widget: list
+                summary: "{{fields.teks}}"
+                fields:
+                  - { label: Paragraf, name: teks, widget: text }
+              - { label: Kutipan, name: kutipan, widget: text }
+              - label: Lencana
+                name: badge
+                widget: object
+                fields:
+                  - { label: Angka, name: nilai, widget: string }
+                  - { label: Label, name: label, widget: string }
+          - label: Statistik
+            name: statistik
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Angka, name: nilai, widget: number, value_type: int }
+              - { label: Akhiran, name: sufiks, widget: string, required: false, hint: "Contoh: +" }
+              - { label: Label, name: label, widget: string }
+          - label: Program sekolah
+            name: program
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Daftar program
+                name: items
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [book, heart, users, music, award, sparkles, shield, star, target, globe, sun, camera]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Deskripsi, name: deskripsi, widget: text }
+                  - { label: Tautan, name: tautan, widget: string, hint: "Contoh: kegiatan.html" }
+          - label: Ajakan (CTA)
+            name: cta
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Tombol utama
+                name: tombolUtama
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string }
+              - label: Tombol kedua
+                name: tombolKedua
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string }
+  - name: profilSekolah
+    label: Profil Sekolah
+    label_singular: Profil
+    description: Isi halaman profil sekolah (sekilas, sejarah, visi misi, struktur, fasilitas, prestasi).
+    files:
+      - name: halaman
+        label: Halaman profil
+        file: content/profil.json
+        fields:
+          - label: Pembuka halaman
+            name: hero
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Sekilas sekolah
+            name: sekilas
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - label: Paragraf
+                name: paragraf
+                widget: list
+                summary: "{{fields.teks}}"
+                fields:
+                  - { label: Paragraf, name: teks, widget: text }
+              - label: Fakta singkat
+                name: fakta
+                widget: list
+                summary: "{{fields.label}}: {{fields.nilai}}"
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Nilai, name: nilai, widget: string }
+          - label: Sejarah
+            name: sejarah
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - { label: Kutipan, name: kutipan, widget: text }
+              - label: Linimasa
+                name: timeline
+                widget: list
+                summary: "{{fields.tahun}} — {{fields.judul}}"
+                fields:
+                  - { label: Tahun, name: tahun, widget: string }
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Visi & misi
+            name: visiMisi
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - { label: Visi, name: visi, widget: text }
+              - { label: Penjelasan visi, name: visiTambahan, widget: text }
+              - label: Misi
+                name: misi
+                widget: list
+                summary: "{{fields.teks}}"
+                fields:
+                  - { label: Teks misi, name: teks, widget: text }
+          - label: Struktur organisasi
+            name: struktur
+            widget: object
+            fields:
+              - { label: Catatan bagan, name: catatan, widget: text }
+              - label: Kotak struktur
+                name: boxes
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Keterangan, name: sub, widget: string }
+                  - { label: Warna alternatif, name: alt, widget: boolean, default: false }
+          - label: Fasilitas
+            name: fasilitas
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Daftar fasilitas
+                name: items
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [book, sun, users, globe, heart, camera, shield, star, award, target, sparkles, music]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Prestasi
+            name: prestasi
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Daftar prestasi
+                name: items
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - label: Ikon
+                    name: ikon
+                    widget: select
+                    options: [shield, award, star, heart, target, sparkles, book, users, globe, sun, camera]
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Ajakan (CTA)
+            name: cta
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Tombol utama
+                name: tombolUtama
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string }
+              - label: Tombol kedua
+                name: tombolKedua
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string }
+  - name: ppdb
+    label: PPDB
+    label_singular: PPDB
+    description: Isi halaman penerimaan peserta didik baru (info, alur, syarat, jadwal, formulir, FAQ).
+    files:
+      - name: halaman
+        label: Halaman PPDB
+        file: content/ppdb.json
+        fields:
+          - label: Pembuka halaman
+            name: hero
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Info singkat
+            name: info
+            widget: list
+            summary: "{{fields.judul}}"
+            fields:
+              - label: Ikon
+                name: ikon
+                widget: select
+                options: [calendar, users, heart, clock, book, award, check, star, shield, sparkles, target, globe, sun, camera]
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Alur pendaftaran
+            name: alur
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Langkah
+                name: langkah
+                widget: list
+                summary: "{{fields.judul}}"
+                fields:
+                  - { label: Judul, name: judul, widget: string }
+                  - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Syarat pendaftaran
+            name: syarat
+            widget: object
+            fields:
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Daftar syarat
+                name: items
+                widget: list
+                summary: "{{fields.teks}}"
+                fields:
+                  - { label: Teks syarat, name: teks, widget: text }
+              - { label: Catatan, name: catatan, widget: text }
+          - label: Jadwal PPDB
+            name: jadwal
+            widget: object
+            fields:
+              - { label: Judul, name: judul, widget: string }
+              - label: Baris jadwal
+                name: items
+                widget: list
+                summary: "{{fields.tahapan}} — {{fields.tanggal}}"
+                fields:
+                  - { label: Tahapan, name: tahapan, widget: string }
+                  - { label: Tanggal, name: tanggal, widget: string }
+              - { label: Catatan, name: catatan, widget: text }
+          - label: Formulir pendaftaran
+            name: formulir
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+          - label: Pertanyaan umum (FAQ)
+            name: faq
+            widget: list
+            summary: "{{fields.tanya}}"
+            fields:
+              - { label: Pertanyaan, name: tanya, widget: string }
+              - { label: Jawaban, name: jawab, widget: text }
+          - label: Ajakan (CTA)
+            name: cta
+            widget: object
+            fields:
+              - { label: Label kecil, name: eyebrow, widget: string }
+              - { label: Judul, name: judul, widget: string }
+              - { label: Deskripsi, name: deskripsi, widget: text }
+              - label: Tombol utama
+                name: tombolUtama
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string }
+              - label: Tombol kedua
+                name: tombolKedua
+                widget: object
+                fields:
+                  - { label: Teks tombol, name: teks, widget: string }
+                  - { label: Tautan, name: tautan, widget: string }
 
