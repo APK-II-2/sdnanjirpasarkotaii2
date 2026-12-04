@@ -108,7 +108,7 @@
 <div class="ticker" aria-label="Pengumuman sekolah">
   <div class="ticker__label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"/></svg> Info</div>
   <div class="ticker__viewport">
-    <div class="ticker__track">
+    <div class="ticker__track" data-home-ticker>
       <span>PPDB tahun ajaran 2026/2027 gelombang I dibuka 1–31 Mei 2026.</span>
       <span>Selamat! Tim Pramuka meraih juara II tingkat kecamatan.</span>
       <span>Jadwal Asesmen Sumatif Akhir Semester: 8–13 Juni 2026.</span>
@@ -125,14 +125,14 @@
     <div class="container">
       <div class="hero__grid">
         <div class="hero__copy">
-          <span class="eyebrow">Sekolah Dasar Negeri · Barito Kuala</span>
-          <h1 class="hero__title">Tumbuh cerdas, <span class="accent">berakhlak mulia</span>, siap berkarya.</h1>
-          <p class="hero__desc">SD Negeri Anjir Pasar Kota II.2 adalah rumah belajar yang hangat dan menyenangkan. Kami mendampingi setiap anak tumbuh percaya diri, cinta belajar, dan berbudi pekerti luhur.</p>
-          <div class="hero__actions">
+          <span class="eyebrow" data-home-hero-eyebrow>Sekolah Dasar Negeri · Barito Kuala</span>
+          <h1 class="hero__title" data-home-hero-title>Tumbuh cerdas, <span class="accent">berakhlak mulia</span>, siap berkarya.</h1>
+          <p class="hero__desc" data-home-hero-desc>SD Negeri Anjir Pasar Kota II.2 adalah rumah belajar yang hangat dan menyenangkan. Kami mendampingi setiap anak tumbuh percaya diri, cinta belajar, dan berbudi pekerti luhur.</p>
+          <div class="hero__actions" data-home-hero-actions>
             <a class="btn btn--primary" href="profil.html">Kenali Sekolah Kami <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--ghost" href="ppdb.html">Informasi PPDB</a>
           </div>
-          <div class="hero__meta">
+          <div class="hero__meta" data-home-hero-meta>
             <div class="hero__meta-item">
               <span class="hero__meta-icon"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-award"/></svg></span>
               <span><strong>Terakreditasi B</strong><small>BAN-S/M</small></span>
@@ -152,17 +152,17 @@
             <img src="assets/img/hero.svg" alt="Ilustrasi bangunan sekolah dengan halaman hijau dan siswa bermain" width="640" height="540">
           </div>
           <div class="float-card float-card--tl">
-            <span class="float-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-            <span><strong>PPDB 2026/2027</strong><small>Gelombang I dibuka</small></span>
+            <span class="float-card__icon" data-home-float-kiri-ikon><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <span><strong data-home-float-kiri-judul>PPDB 2026/2027</strong><small data-home-float-kiri-sub>Gelombang I dibuka</small></span>
           </div>
           <div class="float-card float-card--br">
-            <span class="float-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-            <span><strong>318 siswa aktif</strong><small>12 rombongan belajar</small></span>
+            <span class="float-card__icon" data-home-float-kanan-ikon><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span><strong data-home-float-kanan-judul>318 siswa aktif</strong><small data-home-float-kanan-sub>12 rombongan belajar</small></span>
           </div>
         </div>
       </div>
 
-      <div class="strip reveal">
+      <div class="strip reveal" data-home-strip>
         <div class="strip__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Pembelajaran aktif &amp; menyenangkan</div>
         <div class="strip__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Guru berpengalaman &amp; bersertifikat</div>
         <div class="strip__item"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Ekstrakurikuler beragam</div>
@@ -175,11 +175,11 @@
   <section class="section section--white">
     <div class="container">
       <div class="section-head section-head--center reveal">
-        <span class="eyebrow">Mengapa memilih kami</span>
-        <h2>Ruang tumbuh terbaik untuk buah hati Anda</h2>
-        <p>Kami percaya setiap anak istimewa. Karena itu, pembelajaran di sekolah kami dirancang agar anak merasa diterima, didengar, dan didampingi.</p>
+        <span class="eyebrow" data-home-keunggulan-eyebrow>Mengapa memilih kami</span>
+        <h2 data-home-keunggulan-judul>Ruang tumbuh terbaik untuk buah hati Anda</h2>
+        <p data-home-keunggulan-desc>Kami percaya setiap anak istimewa. Karena itu, pembelajaran di sekolah kami dirancang agar anak merasa diterima, didengar, dan didampingi.</p>
       </div>
-      <div class="grid grid--4">
+      <div class="grid grid--4" data-home-keunggulan-list>
         <article class="feature reveal">
           <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
           <h3>Belajar menyenangkan</h3>
@@ -214,16 +214,18 @@
           </div>
         </div>
         <div class="about-media__badge">
-          <strong>40+</strong>
-          <span>Tahun mengabdi</span>
+          <strong data-home-badge-nilai>40+</strong>
+          <span data-home-badge-label>Tahun mengabdi</span>
         </div>
       </div>
       <div class="reveal" data-delay="1">
-        <span class="eyebrow">Sambutan kepala sekolah</span>
-        <h2>Belajar dengan hati, bertumbuh bersama</h2>
-        <p class="lead" style="margin-top:14px">Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri Anjir Pasar Kota II.2.</p>
-        <p style="margin-top:12px">Kami meyakini bahwa pendidikan terbaik lahir dari kerja sama antara sekolah, keluarga, dan masyarakat. Di sekolah ini, anak-anak tidak hanya belajar membaca dan berhitung, tetapi juga belajar menjadi pribadi yang jujur, peduli, dan percaya diri.</p>
-        <blockquote class="quote">Pendidikan bukan sekadar mengisi wadah, melainkan menyalakan nyala rasa ingin tahu pada setiap anak.</blockquote>
+        <span class="eyebrow" data-home-sambutan-eyebrow>Sambutan kepala sekolah</span>
+        <h2 data-home-sambutan-judul>Belajar dengan hati, bertumbuh bersama</h2>
+        <div data-home-sambutan-paragraf>
+          <p class="lead" style="margin-top:14px">Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri Anjir Pasar Kota II.2.</p>
+          <p style="margin-top:12px">Kami meyakini bahwa pendidikan terbaik lahir dari kerja sama antara sekolah, keluarga, dan masyarakat. Di sekolah ini, anak-anak tidak hanya belajar membaca dan berhitung, tetapi juga belajar menjadi pribadi yang jujur, peduli, dan percaya diri.</p>
+        </div>
+        <blockquote class="quote" data-home-sambutan-kutipan>Pendidikan bukan sekadar mengisi wadah, melainkan menyalakan nyala rasa ingin tahu pada setiap anak.</blockquote>
         <div class="signature">
           <span class="avatar" aria-hidden="true" data-kepala-inisial>NH</span>
           <span><strong data-kepala-nama>Hj. Nurhidayah, S.Pd.</strong><small data-kepala-jabatan-panjang>Kepala SD Negeri Anjir Pasar Kota II.2</small></span>
@@ -236,7 +238,7 @@
   <section class="section--tight section--cream">
     <div class="container">
       <div class="stats reveal">
-        <div class="stats__grid">
+        <div class="stats__grid" data-home-stats>
           <div class="stat">
             <div class="stat__num"><span data-count="318">0</span><sup>+</sup></div>
             <div class="stat__label">Siswa aktif</div>
@@ -322,11 +324,11 @@
   <section class="section section--soft">
     <div class="container">
       <div class="section-head section-head--center reveal">
-        <span class="eyebrow">Program sekolah</span>
-        <h2>Lebih dari sekadar belajar di kelas</h2>
-        <p>Beragam program dirancang untuk menyeimbangkan kemampuan akademik, karakter, dan keterampilan sosial anak.</p>
+        <span class="eyebrow" data-home-program-eyebrow>Program sekolah</span>
+        <h2 data-home-program-judul>Lebih dari sekadar belajar di kelas</h2>
+        <p data-home-program-desc>Beragam program dirancang untuk menyeimbangkan kemampuan akademik, karakter, dan keterampilan sosial anak.</p>
       </div>
-      <div class="grid grid--4">
+      <div class="grid grid--4" data-home-program-list>
         <a class="program reveal" href="kegiatan.html">
           <span class="program__icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
           <h3>Literasi &amp; numerasi</h3>
@@ -396,11 +398,11 @@
     <div class="container">
       <div class="cta reveal">
         <div>
-          <span class="eyebrow">Penerimaan peserta didik baru</span>
-          <h2>Bergabunglah dengan keluarga besar kami</h2>
-          <p>Pendaftaran murid baru tahun ajaran 2026/2027 telah dibuka. Kuota terbatas — pastikan buah hati Anda mendapatkan tempat.</p>
+          <span class="eyebrow" data-home-cta-eyebrow>Penerimaan peserta didik baru</span>
+          <h2 data-home-cta-judul>Bergabunglah dengan keluarga besar kami</h2>
+          <p data-home-cta-desc>Pendaftaran murid baru tahun ajaran 2026/2027 telah dibuka. Kuota terbatas — pastikan buah hati Anda mendapatkan tempat.</p>
         </div>
-        <div class="cta__actions">
+        <div class="cta__actions" data-home-cta-actions>
           <a class="btn btn--amber" href="ppdb.html">Daftar Sekarang <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--light" href="kontak.html">Hubungi Panitia</a>
         </div>
@@ -462,7 +464,7 @@
   </div>
 </footer>
 
-<script src="assets/js/content.js?v=20261204"></script>
+<script src="assets/js/content.js?v=20261205"></script>
 <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>
