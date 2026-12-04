@@ -315,3 +315,464 @@ content:
         type: string
         description: Nama tempat/alamat, atau tempel URL embed Google Maps.
 
+  - name: beranda
+    label: Beranda
+    type: file
+    path: content/beranda.json
+    format: json
+    operations: false
+    fields:
+      - name: ticker
+        label: Teks berjalan (info)
+        type: object
+        list: true
+        fields:
+          - { name: teks, label: Teks, type: string }
+      - name: hero
+        label: Bagian pembuka (hero)
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string, description: "Bungkus kata dengan *asterisk* untuk warna aksen." }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: tombolUtama
+            label: Tombol utama
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+          - name: tombolKedua
+            label: Tombol kedua
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+          - name: meta
+            label: Info kecil di bawah tombol
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: award, label: Penghargaan }
+                    - { value: book, label: Buku }
+                    - { value: shield, label: Perisai }
+                    - { value: users, label: Siswa }
+                    - { value: heart, label: Hati }
+                    - { value: calendar, label: Kalender }
+                    - { value: star, label: Bintang }
+                    - { value: target, label: Target }
+                    - { value: globe, label: Globe }
+                    - { value: sparkles, label: Kilau }
+              - { name: judul, label: Judul, type: string }
+              - { name: sub, label: Keterangan, type: string }
+          - name: floatKiri
+            label: Kartu mengambang kiri
+            type: object
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: calendar, label: Kalender }
+                    - { value: users, label: Siswa }
+                    - { value: award, label: Penghargaan }
+                    - { value: book, label: Buku }
+                    - { value: star, label: Bintang }
+                    - { value: heart, label: Hati }
+                    - { value: shield, label: Perisai }
+                    - { value: sparkles, label: Kilau }
+              - { name: judul, label: Judul, type: string }
+              - { name: sub, label: Keterangan, type: string }
+          - name: floatKanan
+            label: Kartu mengambang kanan
+            type: object
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: calendar, label: Kalender }
+                    - { value: users, label: Siswa }
+                    - { value: award, label: Penghargaan }
+                    - { value: book, label: Buku }
+                    - { value: star, label: Bintang }
+                    - { value: heart, label: Hati }
+                    - { value: shield, label: Perisai }
+                    - { value: sparkles, label: Kilau }
+              - { name: judul, label: Judul, type: string }
+              - { name: sub, label: Keterangan, type: string }
+          - name: strip
+            label: Daftar keunggulan singkat
+            type: object
+            list: true
+            fields:
+              - { name: teks, label: Teks, type: string }
+      - name: keunggulan
+        label: Keunggulan
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: items
+            label: Daftar keunggulan
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: sparkles, label: Kilau }
+                    - { value: heart, label: Hati }
+                    - { value: music, label: Musik }
+                    - { value: shield, label: Perisai }
+                    - { value: book, label: Buku }
+                    - { value: users, label: Siswa }
+                    - { value: star, label: Bintang }
+                    - { value: award, label: Penghargaan }
+                    - { value: target, label: Target }
+                    - { value: globe, label: Globe }
+              - { name: judul, label: Judul, type: string }
+              - { name: deskripsi, label: Deskripsi, type: text }
+      - name: sambutan
+        label: Sambutan kepala sekolah
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - name: paragraf
+            label: Paragraf sambutan
+            type: object
+            list: true
+            fields:
+              - { name: teks, label: Paragraf, type: text }
+          - { name: kutipan, label: Kutipan, type: text }
+          - name: badge
+            label: Lencana
+            type: object
+            fields:
+              - { name: nilai, label: Angka, type: string }
+              - { name: label, label: Label, type: string }
+      - name: statistik
+        label: Statistik
+        type: object
+        list: true
+        fields:
+          - { name: nilai, label: Angka, type: number }
+          - { name: sufiks, label: "Akhiran (contoh: +)", type: string }
+          - { name: label, label: Label, type: string }
+      - name: program
+        label: Program sekolah
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: items
+            label: Daftar program
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: book, label: Buku }
+                    - { value: heart, label: Hati }
+                    - { value: users, label: Siswa }
+                    - { value: music, label: Musik }
+                    - { value: award, label: Penghargaan }
+                    - { value: sparkles, label: Kilau }
+                    - { value: shield, label: Perisai }
+                    - { value: star, label: Bintang }
+              - { name: judul, label: Judul, type: string }
+              - { name: deskripsi, label: Deskripsi, type: text }
+              - { name: tautan, label: Tautan, type: string }
+      - name: cta
+        label: Ajakan (CTA)
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: tombolUtama
+            label: Tombol utama
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+          - name: tombolKedua
+            label: Tombol kedua
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+
+  - name: profilSekolah
+    label: Profil Sekolah
+    type: file
+    path: content/profil.json
+    format: json
+    operations: false
+    fields:
+      - name: hero
+        label: Pembuka halaman
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+      - name: sekilas
+        label: Sekilas sekolah
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - name: paragraf
+            label: Paragraf
+            type: object
+            list: true
+            fields:
+              - { name: teks, label: Paragraf, type: text }
+          - name: fakta
+            label: Fakta singkat
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: nilai, label: Nilai, type: string }
+      - name: sejarah
+        label: Sejarah
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - { name: kutipan, label: Kutipan, type: text }
+          - name: timeline
+            label: Linimasa
+            type: object
+            list: true
+            fields:
+              - { name: tahun, label: Tahun, type: string }
+              - { name: judul, label: Judul, type: string }
+              - { name: deskripsi, label: Deskripsi, type: text }
+      - name: visiMisi
+        label: Visi & misi
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - { name: visi, label: Visi, type: text }
+          - { name: visiTambahan, label: Penjelasan visi, type: text }
+          - name: misi
+            label: Misi
+            type: object
+            list: true
+            fields:
+              - { name: teks, label: Teks misi, type: text }
+      - name: struktur
+        label: Struktur organisasi
+        type: object
+        fields:
+          - { name: catatan, label: Catatan bagan, type: text }
+          - name: boxes
+            label: Kotak struktur
+            type: object
+            list: true
+            fields:
+              - { name: judul, label: Judul, type: string }
+              - { name: sub, label: Keterangan, type: string }
+              - { name: alt, label: Warna alternatif, type: boolean }
+      - name: fasilitas
+        label: Fasilitas
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: items
+            label: Daftar fasilitas
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: book, label: Buku }
+                    - { value: sun, label: Matahari }
+                    - { value: users, label: Siswa }
+                    - { value: globe, label: Globe }
+                    - { value: heart, label: Hati }
+                    - { value: camera, label: Kamera }
+                    - { value: shield, label: Perisai }
+                    - { value: star, label: Bintang }
+              - { name: judul, label: Judul, type: string }
+              - { name: deskripsi, label: Deskripsi, type: text }
+      - name: prestasi
+        label: Prestasi
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: items
+            label: Daftar prestasi
+            type: object
+            list: true
+            fields:
+              - name: ikon
+                label: Ikon
+                type: select
+                options:
+                  values:
+                    - { value: shield, label: Perisai }
+                    - { value: award, label: Penghargaan }
+                    - { value: star, label: Bintang }
+                    - { value: heart, label: Hati }
+                    - { value: target, label: Target }
+                    - { value: sparkles, label: Kilau }
+              - { name: judul, label: Judul, type: string }
+              - { name: deskripsi, label: Deskripsi, type: text }
+      - name: cta
+        label: Ajakan (CTA)
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: tombolUtama
+            label: Tombol utama
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+          - name: tombolKedua
+            label: Tombol kedua
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+
+  - name: ppdb
+    label: PPDB
+    type: file
+    path: content/ppdb.json
+    format: json
+    operations: false
+    fields:
+      - name: hero
+        label: Pembuka halaman
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+      - name: info
+        label: Info singkat
+        type: object
+        list: true
+        fields:
+          - name: ikon
+            label: Ikon
+            type: select
+            options:
+              values:
+                - { value: calendar, label: Kalender }
+                - { value: users, label: Siswa }
+                - { value: heart, label: Hati }
+                - { value: clock, label: Jam }
+                - { value: book, label: Buku }
+                - { value: award, label: Penghargaan }
+                - { value: check, label: Centang }
+                - { value: star, label: Bintang }
+                - { value: shield, label: Perisai }
+                - { value: sparkles, label: Kilau }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+      - name: alur
+        label: Alur pendaftaran
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: langkah
+            label: Langkah
+            type: object
+            list: true
+            fields:
+              - { name: judul, label: Judul, type: string }
+              - { name: deskripsi, label: Deskripsi, type: text }
+      - name: syarat
+        label: Syarat pendaftaran
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: items
+            label: Daftar syarat
+            type: object
+            list: true
+            fields:
+              - { name: teks, label: Teks syarat, type: text }
+          - { name: catatan, label: Catatan, type: text }
+      - name: jadwal
+        label: Jadwal PPDB
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - name: items
+            label: Baris jadwal
+            type: object
+            list: true
+            fields:
+              - { name: tahapan, label: Tahapan, type: string }
+              - { name: tanggal, label: Tanggal, type: string }
+          - { name: catatan, label: Catatan, type: text }
+      - name: formulir
+        label: Formulir pendaftaran
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+      - name: faq
+        label: Pertanyaan umum (FAQ)
+        type: object
+        list: true
+        fields:
+          - { name: tanya, label: Pertanyaan, type: string }
+          - { name: jawab, label: Jawaban, type: text }
+      - name: cta
+        label: Ajakan (CTA)
+        type: object
+        fields:
+          - { name: eyebrow, label: Label kecil, type: string }
+          - { name: judul, label: Judul, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - name: tombolUtama
+            label: Tombol utama
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+          - name: tombolKedua
+            label: Tombol kedua
+            type: object
+            fields:
+              - { name: teks, label: Teks tombol, type: string }
+              - { name: tautan, label: Tautan, type: string }
+
