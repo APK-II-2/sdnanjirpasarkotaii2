@@ -17,7 +17,7 @@
     ],
     "fakta": [
       {
-        "label": "Nama sekolah",
+        "label": "Nama Sekolah",
         "nilai": "SD Negeri Anjir Pasar Kota II.2"
       },
       {
@@ -34,7 +34,7 @@
       },
       {
         "label": "Jenjang",
-        "nilai": "Sekolah Dasar (6 tahun)"
+        "nilai": "Sekolah Dasar (6 Tahun)"
       },
       {
         "label": "Waktu belajar",
@@ -43,8 +43,8 @@
     ]
   },
   "sejarah": {
-    "eyebrow": "Perjalanan kami",
-    "judul": "Sejarah singkat sekolah",
+    "eyebrow": "Perjalanan Kami",
+    "judul": "Sejarah Singkat Sekolah",
     "deskripsi": "Dari sebuah bangunan sederhana hingga menjadi sekolah yang dipercaya masyarakat, perjalanan kami dibangun oleh kerja keras guru, orang tua, dan warga desa.",
     "kutipan": "Sekolah yang kuat lahir dari kebersamaan warga sekolah dan masyarakat yang peduli.",
     "timeline": [
@@ -81,8 +81,8 @@
     ]
   },
   "visiMisi": {
-    "eyebrow": "Arah pendidikan",
-    "judul": "Visi & misi sekolah",
+    "eyebrow": "Arah Pendidikan",
+    "judul": "Visi & Misi Sekolah",
     "deskripsi": "Komitmen kami menjadi pegangan dalam setiap keputusan dan kegiatan pembelajaran.",
     "visi": "Terwujudnya peserta didik yang beriman dan bertakwa, cerdas, terampil, mandiri, serta berkarakter Pancasila dan peduli lingkungan.",
     "visiTambahan": "Visi ini menjadi arah bersama seluruh warga sekolah dalam membentuk generasi yang siap menghadapi tantangan zaman tanpa meninggalkan nilai-nilai luhur.",
@@ -121,25 +121,25 @@
       },
       {
         "judul": "Guru Mapel & Pembina",
-        "sub": "PAI, PJOK, ekstrakurikuler",
+        "sub": "PAI, PJOK, Ekstrakurikuler",
         "alt": false
       }
     ]
   },
   "fasilitas": {
-    "eyebrow": "Sarana & prasarana",
-    "judul": "Fasilitas pendukung belajar",
+    "eyebrow": "Sarana & Prasarana",
+    "judul": "Fasilitas Pendukung Belajar",
     "deskripsi": "Lingkungan belajar yang tertata membantu anak merasa nyaman dan fokus mengembangkan potensinya.",
     "items": [
       {
         "ikon": "book",
-        "judul": "Perpustakaan sekolah",
+        "judul": "Perpustakaan Sekolah",
         "deskripsi": "Koleksi buku cerita, pelajaran, dan buku pengayaan untuk mendukung budaya literasi."
       },
       {
         "ikon": "sun",
-        "judul": "Musala",
-        "deskripsi": "Tempat pembiasaan salat berjamaah dan kegiatan keagamaan siswa."
+        "judul": "Mushola",
+        "deskripsi": "Tempat pembiasaan shalat berjamaah dan kegiatan keagamaan siswa."
       },
       {
         "ikon": "users",
