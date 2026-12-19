@@ -42,7 +42,7 @@
       "tautan": "profil.html"
     },
     "eyebrow": "Sekolah Dasar Negeri · Barito Kuala",
-    "judul": "Tumbuh cerdas, *berakhlak mulia*, siap berkarya.",
+    "judul": "Tumbuh Cerdas, *Berakhlak Mulia*, Siap Berkarya.",
     "floatKiri": {
       "ikon": "calendar",
       "judul": "PPDB 2026/2027",
@@ -66,7 +66,7 @@
   },
   "keunggulan": {
     "eyebrow": "Mengapa memilih kami",
-    "judul": "Ruang tumbuh terbaik untuk buah hati Anda",
+    "judul": "Ruang Tumbuh Terbaik untuk Buah Hati Anda",
     "deskripsi": "Kami percaya setiap anak istimewa. Karena itu, pembelajaran di sekolah kami dirancang agar anak merasa diterima, didengar, dan didampingi.",
     "items": [
       {
@@ -93,7 +93,7 @@
   },
   "sambutan": {
     "eyebrow": "Sambutan kepala sekolah",
-    "judul": "Belajar dengan hati, bertumbuh bersama",
+    "judul": "Belajar dengan Hati, Bertumbuh Bersama",
     "paragraf": [
       {
         "teks": "Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri Anjir Pasar Kota II.2."
@@ -120,14 +120,14 @@
       "label": "Guru & tenaga kependidikan"
     },
     {
+      "nilai": 20,
+      "sufiks": "+",
+      "label": "Prestasi diraih"
+    },
+    {
       "nilai": 6,
       "sufiks": "",
       "label": "Rombongan belajar"
-    },
-    {
-      "nilai": 45,
-      "sufiks": "+",
-      "label": "Prestasi diraih"
     }
   ],
   "program": {
