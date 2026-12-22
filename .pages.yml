@@ -775,4 +775,17 @@ content:
             fields:
               - { name: teks, label: Teks tombol, type: string }
               - { name: tautan, label: Tautan, type: string }
-
+  - name: identitas
+    label: Identitas & Logo Sekolah
+    type: file
+    path: content/identitas.json
+    format: json
+    operations: false
+    fields:
+      - { name: namaSekolah, label: Nama sekolah, type: string }
+      - name: logo
+        label: Logo sekolah
+        type: image
+        description: Unggah logo baru (PNG/SVG). Berlaku di header, footer, favicon, dan halaman 404 di semua halaman.
+      - { name: siswaAktif, label: Jumlah siswa aktif, type: number, description: Menyinkronkan kartu hero dan kotak statistik di Beranda. }
+      - { name: rombonganBelajar, label: Jumlah rombongan belajar, type: number, description: Menyinkronkan kartu hero dan kotak statistik di Beranda. }

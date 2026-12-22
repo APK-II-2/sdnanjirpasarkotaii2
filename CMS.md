@@ -1,6 +1,6 @@
 # Panduan Admin (CMS)
 
-Website ini punya panel admin agar berita, kegiatan, galeri, data kepala sekolah dan guru, informasi kontak, serta isi halaman **Beranda**, **Profil**, dan **PPDB** bisa diperbarui tanpa mengedit HTML. Semua isi disimpan sebagai file JSON di folder `content/`, lalu situs membacanya saat dibuka.
+Website ini punya panel admin agar berita, kegiatan, galeri, data kepala sekolah dan guru, informasi kontak, isi halaman **Beranda**, **Profil**, **PPDB**, serta **logo sekolah dan angka siswa aktif/rombongan belajar** bisa diperbarui tanpa mengedit HTML. Semua isi disimpan sebagai file JSON di folder `content/`, lalu situs membacanya saat dibuka.
 
 > **Penting soal password.** Panel admin **tidak memakai password `sdnapkii2`**. CMS berbasis Git harus menulis ke repositori GitHub, jadi login memakai akun GitHub/Turbo atau tautan email. Password `sdnapkii2` lemah dan sudah pernah ditulis di percakapan, sehingga **jangan** dipakai untuk admin dan **jangan** disimpan di file situs (semua file di sini bisa dibaca publik). Gunakan password baru yang kuat + verifikasi dua langkah (2FA).
 
@@ -48,7 +48,7 @@ File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diuba
 1. Buka [app.pagescms.org](https://app.pagescms.org) dan **Sign in with GitHub**.
 2. Pilih **Open a project** → pasang **Pages CMS GitHub App** pada akun/organisasi sekolah.
 3. Pilih repositori `website-sekolah`.
-4. Jika `.pages.yml` terbaca, menu **Berita**, **Kegiatan**, **Galeri**, **Kepala Sekolah & Guru**, **Kontak**, **Beranda**, **Profil Sekolah**, dan **PPDB** akan muncul di sidebar.
+4. Jika `.pages.yml` terbaca, menu **Berita**, **Kegiatan**, **Galeri**, **Kepala Sekolah & Guru**, **Kontak**, **Beranda**, **Profil Sekolah**, **PPDB**, dan **Identitas & Logo Sekolah** akan muncul di sidebar.
 
 ### 3. Undang guru/operator
 
@@ -66,6 +66,7 @@ File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diuba
 - **Beranda:** ubah teks info berjalan, judul/deskripsi pembuka, tombol, keunggulan, sambutan kepala sekolah, statistik, program, dan ajakan PPDB.
 - **Profil Sekolah:** ubah pembuka halaman, sekilas sekolah, fakta singkat, sejarah/linimasa, visi & misi, struktur organisasi, fasilitas, prestasi, dan ajakan.
 - **PPDB:** ubah info singkat, alur pendaftaran, syarat, jadwal, teks formulir, pertanyaan umum (FAQ), dan ajakan. Nomor telepon/WhatsApp/jam panitia mengikuti menu **Kontak**.
+- **Identitas & Logo Sekolah:** unggah/ganti logo sekolah (berlaku di header, footer, favicon, dan halaman 404 di semua halaman), ubah nama sekolah, serta atur **jumlah siswa aktif** dan **jumlah rombongan belajar**. Kedua angka ini otomatis menyinkronkan kartu di pembuka Beranda dan kotak statistik Beranda.
 - Tombol simpan membuat satu commit. Perubahan tampil di situs setelah ±1 menit (muat ulang halaman).
 
 > Catatan: antarmuka Pages CMS berbahasa Inggris, tetapi nama kolom yang tampil sudah berbahasa Indonesia. Jika ingin antarmuka Indonesia, gunakan Opsi B.
@@ -113,7 +114,7 @@ dengan Site ID dari Turbo, lalu commit. Muat ulang situs setelah ±1 menit.
 
 1. Buka `https://sdnapkii2.netlify.app/admin/`.
 2. Klik **Login with Turbo**, masuk dengan akun tadi.
-3. Pilih **Berita**, **Kegiatan**, **Galeri**, **Kepala Sekolah & Guru**, **Kontak**, **Beranda**, **Profil Sekolah**, atau **PPDB**, edit, lalu **Publish**.
+3. Pilih **Berita**, **Kegiatan**, **Galeri**, **Kepala Sekolah & Guru**, **Kontak**, **Beranda**, **Profil Sekolah**, **PPDB**, atau **Identitas & Logo Sekolah**, edit, lalu **Publish**.
 4. Perubahan masuk ke GitHub dan tampil di situs setelah ±1 menit.
 
 ### Batas paket gratis
@@ -134,7 +135,8 @@ Paket gratis Turbo hanya **1 situs + 1 akun**. Jika beberapa guru perlu login ma
 | Isi Beranda (pembuka, keunggulan, sambutan, statistik, program, ajakan) | CMS → `content/beranda.json` |
 | Isi Profil (sekilas, sejarah, visi misi, struktur, fasilitas, prestasi) | CMS → `content/profil.json` |
 | Isi PPDB (info, alur, syarat, jadwal, formulir, FAQ) | CMS → `content/ppdb.json` |
-| Menu, logo, warna, footer | HTML/CSS (`assets/css/style.css`, semua file `.html`) |
+| Logo sekolah, nama sekolah, jumlah siswa aktif & rombongan belajar | CMS → `content/identitas.json` (menu **Identitas & Logo Sekolah**) |
+| Menu, warna, footer | HTML/CSS (`assets/css/style.css`, semua file `.html`) |
 
 Untuk mengubah teks halaman non-CMS, edit file HTML terkait. Blok header/footer diulang di setiap halaman, jadi jika mengubah menu, ubah di semua file.
 
