@@ -586,4 +586,20 @@ collections:
                 fields:
                   - { label: Teks tombol, name: teks, widget: string }
                   - { label: Tautan, name: tautan, widget: string }
-
+  - name: identitas
+    label: Identitas & Logo Sekolah
+    label_singular: Identitas sekolah
+    description: Logo, nama sekolah, serta angka siswa aktif dan rombongan belajar yang dipakai di seluruh halaman.
+    files:
+      - name: identitas
+        label: Identitas & logo
+        file: content/identitas.json
+        fields:
+          - { label: Nama sekolah, name: namaSekolah, widget: string }
+          - label: Logo sekolah
+            name: logo
+            widget: image
+            required: false
+            hint: "Unggah logo baru (PNG/SVG). Berlaku di header, footer, favicon, dan halaman 404 pada semua halaman."
+          - { label: Jumlah siswa aktif, name: siswaAktif, widget: number, value_type: int, min: 0, required: false, hint: "Menyinkronkan kartu hero dan kotak statistik di Beranda." }
+          - { label: Jumlah rombongan belajar, name: rombonganBelajar, widget: number, value_type: int, min: 0, required: false, hint: "Menyinkronkan kartu hero dan kotak statistik di Beranda." }
