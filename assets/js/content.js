@@ -485,6 +485,64 @@
     grid.replaceChildren(frag);
   }
 
+  /* ---------- Identitas, logo & angka sekolah ---------- */
+  let identitas = null;
+
+  function identitasAngka() {
+    const siswa = Number(identitas && identitas.siswaAktif);
+    const rombel = Number(identitas && identitas.rombonganBelajar);
+    return {
+      siswa: Number.isFinite(siswa) && siswa > 0 ? siswa : null,
+      rombel: Number.isFinite(rombel) && rombel > 0 ? rombel : null,
+    };
+  }
+
+  // Satu sumber angka untuk kartu mengambang hero dan kotak statistik.
+  function syncAngkaSekolah() {
+    const { siswa, rombel } = identitasAngka();
+    if (!siswa && !rombel) return;
+    if (siswa) setText("[data-home-float-kanan-judul]", siswa.toLocaleString("id-ID") + " siswa aktif");
+    if (rombel) setText("[data-home-float-kanan-sub]", rombel.toLocaleString("id-ID") + " rombongan belajar");
+    document.querySelectorAll("[data-home-stats] .stat").forEach((stat) => {
+      const label = (stat.querySelector(".stat__label")?.textContent || "").toLowerCase();
+      const span = stat.querySelector(".stat__num [data-count]");
+      if (!span) return;
+      if (/siswa aktif/.test(label) && siswa) {
+        span.dataset.count = String(siswa);
+        span.textContent = siswa.toLocaleString("id-ID");
+      } else if (/rombongan belajar/.test(label) && rombel) {
+        span.dataset.count = String(rombel);
+        span.textContent = rombel.toLocaleString("id-ID");
+      }
+    });
+  }
+
+  function renderIdentitas(data) {
+    if (!data) return;
+    identitas = data;
+    if (data.namaSekolah) {
+      document.querySelectorAll("[data-site-name]").forEach((node) => {
+        node.textContent = data.namaSekolah;
+      });
+    }
+    if (data.logo) {
+      const src = assetUrl(data.logo);
+      document.querySelectorAll("img[data-site-logo]").forEach((img) => {
+        img.src = src;
+        if (data.namaSekolah) img.alt = "Logo " + data.namaSekolah;
+      });
+      const favicon = document.querySelector('link[rel="icon"][data-site-favicon]');
+      if (favicon) {
+        favicon.href = src;
+        if (/\.svg(\?|$)/i.test(data.logo)) favicon.type = "image/svg+xml";
+        else if (/\.png(\?|$)/i.test(data.logo)) favicon.type = "image/png";
+        else if (/\.ico(\?|$)/i.test(data.logo)) favicon.type = "image/x-icon";
+        else favicon.removeAttribute("type");
+      }
+    }
+    syncAngkaSekolah();
+  }
+
   /* ---------- Kontak ---------- */
   const phoneHref = (value) => {
     let digits = String(value || "").replace(/[^\d+]/g, "");
@@ -566,6 +624,14 @@
     }
 
     const hero = data.hero || {};
+    const angka = identitasAngka();
+    const floatKanan =
+      angka.siswa || angka.rombel
+        ? Object.assign({}, hero.floatKanan, {
+            judul: angka.siswa ? angka.siswa.toLocaleString("id-ID") + " siswa aktif" : hero.floatKanan && hero.floatKanan.judul,
+            sub: angka.rombel ? angka.rombel.toLocaleString("id-ID") + " rombongan belajar" : hero.floatKanan && hero.floatKanan.sub,
+          })
+        : hero.floatKanan;
     setText("[data-home-hero-eyebrow]", hero.eyebrow);
     richText(document.querySelector("[data-home-hero-title]"), hero.judul);
     setText("[data-home-hero-desc]", hero.deskripsi);
@@ -596,7 +662,7 @@
 
     [
       ["data-home-float-kiri", hero.floatKiri],
-      ["data-home-float-kanan", hero.floatKanan],
+      ["data-home-float-kanan", floatKanan],
     ].forEach(([prefix, item]) => {
       if (!item) return;
       setText(prefix + "-judul", item.judul);
@@ -638,7 +704,13 @@
     const stats = document.querySelector("[data-home-stats]");
     if (stats && Array.isArray(data.statistik)) {
       const frag = document.createDocumentFragment();
-      data.statistik.forEach((item) => {
+      data.statistik.map((item) => {
+        if (!item) return item;
+        const label = String(item.label || "").toLowerCase();
+        if (/siswa aktif/.test(label) && angka.siswa) return Object.assign({}, item, { nilai: angka.siswa });
+        if (/rombongan belajar/.test(label) && angka.rombel) return Object.assign({}, item, { nilai: angka.rombel });
+        return item;
+      }).forEach((item) => {
         if (!item) return;
         const value = Number(item.nilai) || 0;
         const stat = el("div", "stat");
@@ -928,7 +1000,11 @@
   };
 
   const job = (async () => {
-    const tasks = [load("kontak").then(renderKontak).catch(() => null)];
+    const identitasJob = load("identitas").then(renderIdentitas).catch(() => null);
+    const tasks = [
+      load("kontak").then(renderKontak).catch(() => null),
+      identitasJob,
+    ];
 
     if (page === "berita") {
       tasks.push(load("berita").then((data) => {
@@ -936,10 +1012,11 @@
       }));
     } else if (page === "home") {
       tasks.push(Promise.all([
+        identitasJob,
         load("berita"),
         load("guru").catch(() => null),
         load("beranda").catch(() => null),
-      ]).then(([berita, guru, beranda]) => {
+      ]).then(([, berita, guru, beranda]) => {
         if (Array.isArray(berita.items)) renderHomeNews(berita.items);
         if (guru) renderKepalaSekolah(guru.kepalaSekolah);
         if (beranda) renderBeranda(beranda);
