@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223">
 
   <link rel="canonical" href="https://sdnapkii2.netlify.app/ppdb.html">
   <meta property="og:type" content="website">
@@ -214,7 +214,7 @@
       <div class="section-head reveal">
         <span class="eyebrow" data-ppdb-form-eyebrow>Formulir pendaftaran</span>
         <h2 data-ppdb-form-judul>Daftar sekarang</h2>
-        <p data-ppdb-form-desc>Isi data berikut dengan benar. Formulir ini merupakan simulasi pendaftaran daring; untuk pendaftaran resmi, tetap diperlukan verifikasi berkas di sekolah.</p>
+        <p data-ppdb-form-desc>Isi data berikut dengan benar. Data pendaftaran akan diterima panitia secara daring; untuk pendaftaran resmi, tetap diperlukan verifikasi berkas di sekolah.</p>
       </div>
       <div class="contact-grid">
         <div>
@@ -231,7 +231,7 @@
             <div><h3>Jam layanan</h3><p data-kontak-jam>Senin–Jumat, 08.00–13.00 WITA</p></div>
           </div>
         </div>
-        <form class="form-card reveal" data-validate novalidate>
+        <form class="form-card reveal" data-validate data-jenis="ppdb" novalidate>
           <div class="form-grid">
             <div class="field field--full">
               <label for="nama-anak">Nama lengkap calon siswa <span class="req">*</span></label>
@@ -285,7 +285,7 @@
           <p class="form-note">Dengan mengirim formulir, Anda menyetujui penggunaan data untuk keperluan PPDB.</p>
           <div class="form-status" role="status">
             <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-            Terima kasih! Data pendaftaran telah diterima. Panitia akan menghubungi Anda untuk verifikasi berkas.
+            <span data-status-teks>Terima kasih! Data pendaftaran telah diterima panitia. Panitia akan menghubungi Anda untuk verifikasi berkas di sekolah.</span>
           </div>
         </form>
       </div>
@@ -394,7 +394,7 @@
   </div>
 </footer>
 
-<script src="assets/js/content.js?v=20261222"></script>
-<script src="assets/js/main.js?v=20261203"></script>
+<script src="assets/js/content.js?v=20261223"></script>
+<script src="assets/js/main.js?v=20261223"></script>
 </body>
 </html>
