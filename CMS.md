@@ -62,7 +62,7 @@ File `.pages.yml` sudah disiapkan di root repositori. Tidak ada yang perlu diuba
 - **Kegiatan:** tambah/edit kegiatan beserta kategori dan info tambahan (jadwal, peserta, lokasi).
 - **Galeri:** tambah/edit momen, keterangan, kategori, dan gambar.
 - **Kepala Sekolah & Guru:** ganti nama/jabatan kepala sekolah, lalu tambah, urutkan, atau hapus guru dan tenaga kependidikan. Perubahan otomatis tampil di halaman Beranda (sambutan) dan Profil (bagan organisasi + kartu guru).
-- **Kontak:** ubah alamat, telepon, WhatsApp, email, jam layanan, dan lokasi peta. Perubahan tampil di halaman Kontak serta header/footer semua halaman.
+- **Kontak:** ubah alamat, telepon, WhatsApp, email, jam layanan, lokasi peta, dan **URL penerima formulir** (Google Apps Script). Perubahan tampil di halaman Kontak serta header/footer semua halaman.
 - **Beranda:** ubah teks info berjalan, judul/deskripsi pembuka, tombol, keunggulan, sambutan kepala sekolah, statistik, program, dan ajakan PPDB.
 - **Profil Sekolah:** ubah pembuka halaman, sekilas sekolah, fakta singkat, sejarah/linimasa, visi & misi, struktur organisasi, fasilitas, prestasi, dan ajakan.
 - **PPDB:** ubah info singkat, alur pendaftaran, syarat, jadwal, teks formulir, pertanyaan umum (FAQ), dan ajakan. Nomor telepon/WhatsApp/jam panitia mengikuti menu **Kontak**.
@@ -131,7 +131,7 @@ Paket gratis Turbo hanya **1 situs + 1 akun**. Jika beberapa guru perlu login ma
 | Kegiatan | CMS → `content/kegiatan.json` |
 | Galeri | CMS → `content/galeri.json` |
 | Kepala sekolah, guru & tenaga kependidikan | CMS → `content/guru.json` |
-| Alamat, telepon, WhatsApp, email, jam layanan, peta | CMS → `content/kontak.json` |
+| Alamat, telepon, WhatsApp, email, jam layanan, peta, URL penerima formulir | CMS → `content/kontak.json` |
 | Isi Beranda (pembuka, keunggulan, sambutan, statistik, program, ajakan) | CMS → `content/beranda.json` |
 | Isi Profil (sekilas, sejarah, visi misi, struktur, fasilitas, prestasi) | CMS → `content/profil.json` |
 | Isi PPDB (info, alur, syarat, jadwal, formulir, FAQ) | CMS → `content/ppdb.json` |
@@ -201,4 +201,39 @@ Situs diperbarui (muat ulang / Ctrl+F5 jika masih terlihat lama)
 - Aktifkan 2FA pada akun GitHub, Netlify, dan Turbo/Pages CMS.
 - Beri akses hanya kepada guru/operator yang membutuhkan.
 - Jika ada akun yang tidak lagi bertugas, cabut aksesnya di GitHub/Pages CMS/Turbo.
-- Formulir PPDB dan Kontak masih simulasi di browser; belum mengirim data ke mana pun.
+- Beri akses Spreadsheet pengumpulan formulir hanya kepada panitia; jangan jadikan publik.
+
+---
+
+## Mengumpulkan data formulir PPDB & Kontak (Google Sheets)
+
+Kedua formulir memakai satu **Google Apps Script Web App** yang menulis ke dua tab
+(`PPDB` dan `Kontak`) dalam satu Google Spreadsheet, lalu mengirim notifikasi email
+ke panitia. Kode siap pakai ada di `PengumpulanFormulir.gs`.
+
+**Pemasangan sekali saja:**
+
+1. Buat Spreadsheet baru di Google Sheets (atau biarkan kosong agar dibuat otomatis).
+2. Buka https://script.google.com → **New project**, tempel isi `PengumpulanFormulir.gs`.
+3. Isi `SPREADSHEET_ID` (ambil dari URL Spreadsheet: `/d/ID_INI/edit`) dan
+   `NOTIFY_EMAIL` (default: email sekolah).
+   - Jika `SPREADSHEET_ID` dibiarkan kosong: pilih fungsi `setup()` di editor,
+     klik **Run**, izinkan akses, lalu salin ID yang muncul di **Logs** ke variabel itu.
+   - Jalankan `setup()` juga untuk memastikan tab `PPDB`, `Kontak`, dan baris judul ada.
+4. Klik **Deploy → New deployment → Web app**:
+   - **Execute as:** `Me`
+   - **Who has access:** `Anyone`
+   - Klik **Deploy**, lalu salin **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+5. Buka CMS → menu **Kontak** → isi **URL penerima formulir** (`urlFormulir`)
+   dengan Web app URL tersebut, lalu simpan. Berlaku untuk formulir PPDB **dan** Kontak.
+6. Uji: buka Web app URL di browser (harus muncul `{"ok":true,...}`), lalu isi
+   formulir di halaman PPDB/Kontak dan cek baris baru di Spreadsheet serta email notifikasi.
+
+**Catatan:**
+- Selama `urlFormulir` kosong, tombol kirim menampilkan pesan "belum diaktifkan"
+  dan tidak mengirim data palsu.
+- Formulir mengirim `POST` dengan `Content-Type: text/plain` (tanpa preflight CORS)
+  dan membaca balasan JSON `{ok:true}` dari Apps Script; jika Apps Script gagal
+  menyimpan, pengguna melihat pesan gagal dan isian tidak dihapus. Detail error
+  bisa dicek di **Executions / Logs** editor Apps Script.
+- Bila URL Web App diganti (deployment baru), cukup ubah `urlFormulir` di CMS.

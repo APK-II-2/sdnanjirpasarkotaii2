@@ -314,6 +314,10 @@ content:
         label: Lokasi peta
         type: string
         description: Nama tempat/alamat, atau tempel URL embed Google Maps.
+      - name: urlFormulir
+        label: URL penerima formulir
+        type: string
+        description: "Tempel Web app URL dari Google Apps Script (PengumpulanFormulir.gs). Berlaku untuk formulir PPDB dan Kontak; kosongkan jika belum dipasang."
 
   - name: beranda
     label: Beranda
