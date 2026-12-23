@@ -45,25 +45,50 @@
     ]
   },
   "syarat": {
-    "judul": "Syarat pendaftaran",
+    "judul": "Syarat Pendaftaran",
     "deskripsi": "Calon peserta didik baru diharapkan memenuhi ketentuan berikut:",
     "items": [
-      { "teks": "Usia minimal 6 tahun pada 1 Juli 2026 (prioritas 7 tahun)." },
-      { "teks": "Fotokopi akta kelahiran atau surat keterangan lahir." },
-      { "teks": "Fotokopi kartu keluarga dan KTP orang tua/wali." },
-      { "teks": "Pas foto ukuran 3x4 sebanyak 2 lembar." },
-      { "teks": "Sehat jasmani dan siap mengikuti kegiatan sekolah." }
+      {
+        "teks": "Usia minimal 6 tahun pada 1 Juli 2026 (prioritas 7 tahun)."
+      },
+      {
+        "teks": "Fotokopi akta kelahiran atau surat keterangan lahir."
+      },
+      {
+        "teks": "Fotokopi kartu keluarga dan KTP orang tua/wali."
+      },
+      {
+        "teks": "Pas foto ukuran 3x4 sebanyak 2 lembar."
+      },
+      {
+        "teks": "Sehat jasmani dan siap mengikuti kegiatan sekolah."
+      }
     ],
     "catatan": "Berkas asli ditunjukkan saat verifikasi. Persyaratan dapat menyesuaikan kebijakan dinas pendidikan setempat."
   },
   "jadwal": {
     "judul": "Jadwal PPDB",
     "items": [
-      { "tahapan": "Pendaftaran Gelombang I", "tanggal": "1–31 Mei 2026" },
-      { "tahapan": "Verifikasi berkas", "tanggal": "1–7 Juni 2026" },
-      { "tahapan": "Pengumuman hasil", "tanggal": "10 Juni 2026" },
-      { "tahapan": "Daftar ulang", "tanggal": "11–20 Juni 2026" },
-      { "tahapan": "Awal tahun ajaran", "tanggal": "13 Juli 2026" }
+      {
+        "tahapan": "Pendaftaran Gelombang I",
+        "tanggal": "1–31 Mei 2026"
+      },
+      {
+        "tahapan": "Verifikasi berkas",
+        "tanggal": "1–7 Juni 2026"
+      },
+      {
+        "tahapan": "Pengumuman hasil",
+        "tanggal": "10 Juni 2026"
+      },
+      {
+        "tahapan": "Daftar ulang",
+        "tanggal": "11–20 Juni 2026"
+      },
+      {
+        "tahapan": "Awal tahun ajaran",
+        "tanggal": "13 Juli 2026"
+      }
     ],
     "catatan": "Pastikan nomor telepon yang didaftarkan aktif agar panitia dapat menghubungi Anda."
   },
@@ -98,7 +123,13 @@
     "eyebrow": "Masih ada pertanyaan?",
     "judul": "Kami siap membantu Anda",
     "deskripsi": "Hubungi panitia PPDB atau datang langsung ke sekolah pada jam layanan untuk informasi lebih lanjut.",
-    "tombolUtama": { "teks": "Hubungi Panitia", "tautan": "kontak.html" },
-    "tombolKedua": { "teks": "Profil Sekolah", "tautan": "profil.html" }
+    "tombolUtama": {
+      "teks": "Hubungi Panitia",
+      "tautan": "kontak.html"
+    },
+    "tombolKedua": {
+      "teks": "Profil Sekolah",
+      "tautan": "profil.html"
+    }
   }
 }
