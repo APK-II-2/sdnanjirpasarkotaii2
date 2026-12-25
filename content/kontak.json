@@ -1,10 +1,11 @@
 {
-  "alamat": "Jl. Handil Air Mas, Desa Anjir Pasar Kota II, Kec. Anjir Pasar, Kab. Barito Kuala, Kalimantan Selatan 70565",
-  "alamatSingkat": "Jl. Handil Air Mas, Desa Anjir Pasar Kota II, Kec. Anjir Pasar, Barito Kuala",
-  "telepon": "-",
-  "whatsapp": "+62 852-4682-0077",
-  "email": "sdn.anjirpasarkotaii.2@gmail.com",
-  "jamLayanan": "Senin–Kamis: 07.00–15.00 WITA\nJumat: 07.00–11.00 WITA\nSabtu: 07.00-14.00 WITA\nMinggu & hari libur: tutup",
-  "jamSingkat": "Senin–Sabtu, 07.00–14.00 WITA",
-  "peta": "https://maps.app.goo.gl/u7bAEt3kyLeHKnue7"
+    "alamat": "Jl. Handil Air Mas, Desa Anjir Pasar Kota II, Kec. Anjir Pasar, Kab. Barito Kuala, Kalimantan Selatan 70565",
+    "alamatSingkat": "Jl. Handil Air Mas, Desa Anjir Pasar Kota II, Kec. Anjir Pasar, Barito Kuala",
+    "telepon": "-",
+    "whatsapp": "+62 852-4682-0077",
+    "email": "sdn.anjirpasarkotaii.2@gmail.com",
+    "jamLayanan": "Senin–Kamis: 07.00–15.00 WITA\nJumat: 07.00–11.00 WITA\nSabtu: 07.00-14.00 WITA\nMinggu & hari libur: tutup",
+    "jamSingkat": "Senin–Sabtu, 07.00–14.00 WITA",
+    "peta": "https://maps.app.goo.gl/u7bAEt3kyLeHKnue7",
+    "urlFormulir": "https://script.google.com/macros/s/AKfycbxekjxT3-d6LiL5gble8Iw9J8zSVS2yiWJ9SC_C1DNtYu-13iAGJ-3UgNrbDlUGj0zrQA/exec"
 }
