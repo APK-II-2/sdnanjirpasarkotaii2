@@ -609,6 +609,14 @@
         ? data.peta
         : "https://www.google.com/maps?q=" + encodeURIComponent(data.peta) + "&output=embed";
     }
+
+    // URL Web App Google Apps Script untuk pengiriman formulir PPDB & Kontak.
+    if (data.urlFormulir) {
+      const endpoint = String(data.urlFormulir).trim();
+      document.querySelectorAll("form[data-validate]").forEach((form) => {
+        form.dataset.endpoint = endpoint;
+      });
+    }
   }
 
   /* ---------- Beranda ---------- */

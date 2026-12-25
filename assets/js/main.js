@@ -379,9 +379,39 @@
   };
   contentReady.then(startContent, startContent);
 
-  /* ---------- Validasi formulir (demo, tanpa server) ---------- */
+  /* ---------- Formulir PPDB & Kontak → Google Sheets (Apps Script) ---------- */
+  // URL Web App diisi lewat CMS: menu Kontak → "URL penerima formulir"
+  // (content/kontak.json, field urlFormulir), lalu dipasang oleh content.js
+  // ke atribut data-endpoint pada tiap formulir.
+  const PESAN_FORM = {
+    ppdb: {
+      sukses: "Terima kasih! Data pendaftaran telah diterima panitia. Panitia akan menghubungi Anda untuk verifikasi berkas di sekolah.",
+      gagal: "Pendaftaran gagal dikirim. Periksa koneksi internet, lalu coba lagi. Data yang Anda isi masih tersimpan di halaman ini.",
+    },
+    kontak: {
+      sukses: "Pesan Anda telah terkirim. Terima kasih telah menghubungi kami!",
+      gagal: "Pesan gagal dikirim. Periksa koneksi internet, lalu coba lagi. Tulisan Anda masih tersimpan di halaman ini.",
+    },
+  };
+  const PESAN_BELUM_AKTIF =
+    "Formulir daring belum diaktifkan. Silakan hubungi sekolah melalui WhatsApp atau telepon yang tercantum di halaman ini.";
+
   $$("form[data-validate]").forEach((form) => {
     const status = $(".form-status", form);
+    const statusTeks = $("[data-status-teks]", status) || status;
+    const tombol = $('button[type="submit"]', form);
+    const labelTombol = tombol ? tombol.textContent : "";
+    const jenis = form.dataset.jenis === "ppdb" ? "ppdb" : "kontak";
+    const pesan = PESAN_FORM[jenis];
+    let mengirim = false;
+
+    const tampilkanStatus = (teks, error) => {
+      if (!status) return;
+      statusTeks.textContent = teks;
+      status.classList.toggle("is-error", Boolean(error));
+      status.classList.add("is-visible");
+      status.setAttribute("role", error ? "alert" : "status");
+    };
 
     const setInvalid = (field, invalid) => {
       field.classList.toggle("is-invalid", invalid);
@@ -389,6 +419,7 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (mengirim) return;
       let firstInvalid = null;
 
       $$("input[required], select[required], textarea[required]", form).forEach((input) => {
@@ -416,12 +447,57 @@
         return;
       }
 
-      if (status) {
-        status.classList.add("is-visible");
-        status.setAttribute("role", "status");
+      const endpoint = String(form.dataset.endpoint || "").trim();
+      if (!/^https:\/\//i.test(endpoint)) {
+        tampilkanStatus(PESAN_BELUM_AKTIF, true);
+        return;
       }
-      form.reset();
-      $$(".field.is-invalid", form).forEach((f) => f.classList.remove("is-invalid"));
+
+      const isi = {};
+      new FormData(form).forEach((value, key) => {
+        isi[key] = key === "setuju"
+          ? (value ? "ya" : "tidak")
+          : (typeof value === "string" ? value.trim() : value);
+      });
+      const payload = Object.assign({ jenis, halaman: location.href }, isi);
+
+      mengirim = true;
+      if (tombol) {
+        tombol.disabled = true;
+        tombol.textContent = "Mengirim…";
+      }
+      if (status) status.classList.remove("is-visible");
+
+      // Content-Type text/plain (CORS-safelisted) menghindari preflight pada
+      // Web App Apps Script; balasannya berupa JSON {ok:true,...} yang bisa dibaca.
+      fetch(endpoint, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then((hasil) => {
+          if (!hasil || hasil.ok !== true) {
+            throw new Error((hasil && hasil.pesan) || "Gagal menyimpan data");
+          }
+          tampilkanStatus(pesan.sukses, false);
+          form.reset();
+          $$(".field.is-invalid", form).forEach((f) => f.classList.remove("is-invalid"));
+        })
+        .catch(() => {
+          tampilkanStatus(pesan.gagal, true);
+        })
+        .finally(() => {
+          mengirim = false;
+          if (tombol) {
+            tombol.disabled = false;
+            tombol.textContent = labelTombol;
+          }
+        });
     });
 
     // hapus status error saat pengguna mengetik
